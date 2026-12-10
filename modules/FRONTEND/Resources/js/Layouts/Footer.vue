@@ -14,7 +14,7 @@ const socialLinks = computed(() => page.props.site?.socialLinks ?? [])
 const departments = computed(() => (page.props.nav?.departments || []).slice(0, 4))
 
 const hotline = computed(() => settings.value.hotline || '10699')
-const email = computed(() => settings.value.email || 'care@amzhospital.com')
+const email = computed(() => settings.value.email || 'info@amzhospitalbd.com')
 </script>
 
 <template>
@@ -51,7 +51,8 @@ const email = computed(() => settings.value.email || 'care@amzhospital.com')
           <h2>Patients</h2>
           <Link href="/appointments/book">Book appointment</Link>
           <Link href="/find-doctor">Find a doctor</Link>
-          <Link href="/health-packages">Health packages</Link>
+          <Link href="/services/online-report">Online report</Link>
+          <Link href="/bed-charges">Bed &amp; cabin charges</Link>
           <a href="/#stories">Patient stories</a>
           <Link href="/blogs">Blogs</Link>
         </div>
@@ -60,7 +61,7 @@ const email = computed(() => settings.value.email || 'care@amzhospital.com')
           <h2>About</h2>
           <Link href="/about">Our story</Link>
           <Link href="/news">News</Link>
-          <a :href="`mailto:${email}`">Contact us</a>
+          <Link href="/services">Our services</Link>
           <Link href="/about">Careers</Link>
         </div>
 
@@ -68,7 +69,8 @@ const email = computed(() => settings.value.email || 'care@amzhospital.com')
           <h2>Contact</h2>
           <Link href="/emergency">24/7 emergency</Link>
           <a :href="`tel:${hotline}`">Call {{ hotline }}</a>
-          <Link href="/about">Find us</Link>
+          <Link href="/contact">Contact us</Link>
+          <Link href="/contact">Find us</Link>
           <a :href="`mailto:${email}`">Email us</a>
           <Link href="/appointments/book">Book a visit</Link>
         </div>

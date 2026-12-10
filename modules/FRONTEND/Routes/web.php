@@ -23,6 +23,7 @@ use Modules\FRONTEND\Http\Controllers\FrontHealthPackageController;
 use Modules\FRONTEND\Http\Controllers\HomePageController;
 use Modules\FRONTEND\Http\Controllers\LocaleController;
 use Modules\FRONTEND\Http\Controllers\PageController;
+use Modules\FRONTEND\Http\Controllers\SitePageController;
 use Modules\FRONTEND\Http\Controllers\SearchController;
 
 /*
@@ -95,7 +96,17 @@ Route::middleware(['web'])->group(function (): void {
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/blood/home-collections', [PageController::class, 'homeCollection'])
         ->name('home-collection');
-    Route::get('/appointments/guide', [PageController::class, 'appointmentsGuide'])
+    /* ------------------- §8 footer-linked content pages ---------------- */
+    // These were specified in §8 of the content document but had no route,
+    // so every footer link in this group was dead. Copy lives in
+    // `page_sections` under contact.* / bedcharges.* / services.*.
+    Route::get('/services', [SitePageController::class, 'services'])->name('services');
+    Route::get('/contact', [SitePageController::class, 'contact'])->name('contact');
+    Route::get('/bed-charges', [SitePageController::class, 'bedCharges'])->name('bed-charges');
+    // §8.2–§8.10 service pages — one view, copy keyed `service.{key}.hero`.
+    Route::get('/services/{service}', [SitePageController::class, 'service'])
+        ->whereIn('service', ['diagnostics', 'home-sample-collection', 'online-report', 'blood-bank', 'dialysis', 'cath-lab', 'operation-theatres', 'pharmacy', 'ambulance'])
+        ->name('service-page');    Route::get('/appointments/guide', [PageController::class, 'appointmentsGuide'])
         ->name('appointments.guide');
 
     /* --------------------- Centres of Excellence ------------------------ */

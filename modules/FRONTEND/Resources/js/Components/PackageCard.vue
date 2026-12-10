@@ -31,7 +31,10 @@ function formatPrice(value) {
     <h3>{{ package.title }}</h3>
     <p>{{ package.summary }}</p>
     <strong v-if="formatPrice(price)">{{ formatPrice(price) }}</strong>
-    <small v-else class="package-price-note">Price on request</small>
+    <!-- Doc standard note: never publish a placeholder price silently. -->
+    <small v-else class="package-price-note">
+      Prices are in Taka (BDT) and may change. Please confirm at the counter or call 10699 before your visit.
+    </small>
     <a :href="package.link_url || '#'">See Package</a>
   </article>
 </template>

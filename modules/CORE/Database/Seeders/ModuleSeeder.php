@@ -14,6 +14,7 @@ use Modules\FRONTEND\Database\Seeders\CareTeamSeeder;
 use Modules\FRONTEND\Database\Seeders\CriticalCareContentSeeder;
 use Modules\FRONTEND\Database\Seeders\DepartmentContentSeeder;
 use Modules\FRONTEND\Database\Seeders\DepartmentPageSectionSeeder;
+use Modules\FRONTEND\Database\Seeders\FooterPageCopySeeder;
 use Modules\FRONTEND\Database\Seeders\PageContentSeeder;
 use Modules\SITE\Database\Seeders\SiteSeeder;
 
@@ -94,6 +95,10 @@ class ModuleSeeder extends Seeder
             // Homepage lists: hero slides, quick actions, centres, packages,
             // news, blogs, partners, testimonials, stats, one-off settings.
             PageContentSeeder::class,
+
+            // §8 footer-linked pages: Services hub, Contact, Bed & Cabin
+            // Charges and the nine service pages.
+            FooterPageCopySeeder::class,
 
             // News and blog posts. Runs after PageContentSeeder, which no
             // longer writes articles of its own.

@@ -42,6 +42,41 @@ const trustBadge = computed(() => {
 
 const chairmanExpanded = ref(false)
 
+/**
+ * Doc §3.5–§3.7: each leadership message closes with a signature block —
+ * name, role and the approved credential lines. These were missing from
+ * the page entirely.
+ */
+const LEADERS = {
+  chairman: {
+    name: 'Prof. Dr. Ahmedul Kabir',
+    role: 'Chairman, AMZ Hospital Ltd.',
+    credentials: [
+      'MBBS, FCPS, FACP, FRCP (Internal Medicine)',
+      'Healthcare Administration & Policy Expert',
+      'Academic Clinical Educator & Lead Clinical Researcher',
+    ],
+  },
+  md: {
+    name: 'Md. Zulfiquear Ali Babul',
+    role: 'Managing Director, AMZ Hospital Ltd.',
+    credentials: [
+      'Legal Practitioner (LLB, ITP)',
+      'General Body Member, FBCCI',
+      'Prominent Industrialist & Healthcare Entrepreneur',
+    ],
+  },
+  ceo: {
+    name: 'Dr. Lima Rahman',
+    role: 'Chief Executive Officer (CEO), AMZ Hospital Ltd.',
+    credentials: [
+      'MBBS, Masters in Population & Reproductive Health Research',
+      'Public Health Specialist, Health Care Management Expert',
+      'Development Activist',
+    ],
+  },
+}
+
 const hero = computed(() => chrome('hero', { title: 'About AMZ Hospital', subtitle: 'A calm, premium healthcare experience built around trust, clinical excellence, and human-centered care.' }))
 const mission = computed(() => chrome('mission', { badge: 'Mission & Vision', title: 'Guiding principles that shape every patient journey', items: [] }))
 const valuesBlock = computed(() => chrome('values', { badge: 'Our values', title: 'What We Stand For', items: [] }))
@@ -230,6 +265,21 @@ const mdParagraphs = computed(() => (md.value.items || []).map((item) => item.bo
                   {{ chairmanExpanded ? 'read less' : 'read more' }}
                 </button>
               </p>
+
+              <div class="mt-8 border-t border-neutral-200 pt-6">
+                <p class="text-lg font-semibold leading-7 text-neutral-950">{{ LEADERS.chairman.name }}</p>
+                <p class="mt-0.5 text-sm font-medium leading-5 text-red-600">{{ LEADERS.chairman.role }}</p>
+                <ul class="mt-3 flex flex-col gap-1">
+                  <li
+                    v-for="line in LEADERS.chairman.credentials"
+                    :key="line"
+                    class="flex items-start gap-2 text-sm leading-6 text-neutral-600"
+                  >
+                    <UiIcon name="check" class="mt-1 size-3.5 shrink-0 text-red-600" />
+                    <span>{{ line }}</span>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div class="overflow-hidden rounded-3xl bg-neutral-100 shadow-[0px_24px_60px_0px_rgba(17,24,39,0.08)]">
               <img
@@ -262,6 +312,21 @@ const mdParagraphs = computed(() => (md.value.items || []).map((item) => item.bo
               <div class="mt-6 flex max-w-[640px] flex-col gap-5 text-base leading-8 text-neutral-500">
                 <p v-for="paragraph in mdParagraphs" :key="paragraph">{{ paragraph }}</p>
               </div>
+
+              <div class="mt-8 border-t border-neutral-200 pt-6">
+                <p class="text-lg font-semibold leading-7 text-neutral-950">{{ LEADERS.md.name }}</p>
+                <p class="mt-0.5 text-sm font-medium leading-5 text-red-600">{{ LEADERS.md.role }}</p>
+                <ul class="mt-3 flex flex-col gap-1">
+                  <li
+                    v-for="line in LEADERS.md.credentials"
+                    :key="line"
+                    class="flex items-start gap-2 text-sm leading-6 text-neutral-600"
+                  >
+                    <UiIcon name="check" class="mt-1 size-3.5 shrink-0 text-red-600" />
+                    <span>{{ line }}</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -280,6 +345,21 @@ const mdParagraphs = computed(() => (md.value.items || []).map((item) => item.bo
               <p class="mt-6 max-w-[560px] text-lg leading-8 text-neutral-500">
                 {{ ceo.subtitle }}
               </p>
+
+              <div class="mt-8 border-t border-neutral-200 pt-6">
+                <p class="text-lg font-semibold leading-7 text-neutral-950">{{ LEADERS.ceo.name }}</p>
+                <p class="mt-0.5 text-sm font-medium leading-5 text-red-600">{{ LEADERS.ceo.role }}</p>
+                <ul class="mt-3 flex flex-col gap-1">
+                  <li
+                    v-for="line in LEADERS.ceo.credentials"
+                    :key="line"
+                    class="flex items-start gap-2 text-sm leading-6 text-neutral-600"
+                  >
+                    <UiIcon name="check" class="mt-1 size-3.5 shrink-0 text-red-600" />
+                    <span>{{ line }}</span>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div class="overflow-hidden rounded-3xl bg-neutral-100 shadow-[0px_24px_60px_0px_rgba(17,24,39,0.08)]">
               <img

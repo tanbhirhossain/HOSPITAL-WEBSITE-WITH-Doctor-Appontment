@@ -175,9 +175,10 @@ function scrollDepartments(direction) {
   deptPage.value = Math.min(deptPageCount.value - 1, deptPage.value + 1)
 }
 
-/** Health-package billing period switcher. */
-const packagePeriod = ref('monthly')
-const periods = ['weekly', 'monthly', 'yearly']
+/**
+ * Doc 7.1 removed the weekly / monthly / yearly switch: a check-up is
+ * priced once, so the carousel renders a single price per card.
+ */
 </script>
 
 <template>
@@ -371,25 +372,8 @@ const periods = ['weekly', 'monthly', 'yearly']
           <div class="text-center">
             <SectionHeading :section="sections.packages" />
 
-            <div
-              v-if="packages.length"
-              class="mt-7 inline-flex overflow-hidden"
-              role="tablist"
-              aria-label="Health package schedule"
-            >
-              <button
-                v-for="period in periods"
-                :key="period"
-                class="package-tab capitalize"
-                type="button"
-                :data-active="packagePeriod === period"
-                role="tab"
-                :aria-selected="packagePeriod === period"
-                @click="packagePeriod = period"
-              >
-                {{ period }}
-              </button>
-            </div>
+            <!-- Doc 7.1: the Weekly / Monthly / Yearly switch is removed —
+                 a check-up is priced once. -->
           </div>
 
           <div v-if="packages.length" class="relative mt-7 lg:mt-[28px]">
@@ -407,7 +391,6 @@ const periods = ['weekly', 'monthly', 'yearly']
                 v-for="item in packages"
                 :key="item.id"
                 :package="item"
-                :period="packagePeriod"
               />
             </div>
           </div>

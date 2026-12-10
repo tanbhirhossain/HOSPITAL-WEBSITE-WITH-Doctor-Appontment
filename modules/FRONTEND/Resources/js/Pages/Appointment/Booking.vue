@@ -13,7 +13,7 @@ const props = defineProps({
   reference: { type: String, default: null },
 })
 
-const STEPS = ['Choose Department', 'Select Doctor', 'Date & Time', 'Patient Info']
+const STEPS = ['Choose Department', 'Select Doctor', 'Date & Time', 'Your Details']
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 const TRUST = [
   ['shield', 'Secure Booking'],
@@ -909,7 +909,7 @@ function startOver() {
               class="h-14 flex-1 rounded-full bg-red-600 px-8 text-base font-semibold leading-6 text-neutral-50 shadow-[0px_12px_30px_0px_rgba(227,6,19,0.22)] disabled:opacity-40"
               :disabled="!canContinue"
               @click="next"
-            >Next: Enter Patient Info →</button>
+            >Next: Your Details →</button>
             <button
               type="button"
               class="h-14 rounded-full bg-white px-8 text-base font-medium leading-6 text-neutral-950 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
@@ -942,7 +942,7 @@ function startOver() {
             </div>
           </div>
 
-          <h2 class="mt-8 text-3xl font-semibold leading-9 text-neutral-950">Patient Information</h2>
+          <h2 class="mt-8 text-3xl font-semibold leading-9 text-neutral-950">Your Details</h2>
           <p class="mt-2 text-sm leading-5 text-neutral-500">
             Please fill in your details to confirm the appointment.
           </p>

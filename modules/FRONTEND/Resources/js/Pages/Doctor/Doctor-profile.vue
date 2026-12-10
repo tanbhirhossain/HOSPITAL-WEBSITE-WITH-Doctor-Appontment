@@ -429,14 +429,8 @@ function confirmAppointment() {
                   </article>
                 </div>
 
-                <!-- Doc 9.1 item 9: admin-facing text is not shown to patients. -->
-                <EmptyState
-                  v-else
-                  class="mt-6"
-                  title="Focus areas are being updated"
-                  description="Please call 10699 and our team will help you with this consultant's areas of expertise."
-                  compact
-                />
+                <!-- Doc 4.1 / 9.1 item 9: an empty expertise list hides the
+                     whole section. Never print admin-facing filler to patients. -->
 
                 <Link
                   v-if="doctor.department"
