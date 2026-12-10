@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
+import { bannerFocus } from '../Utils/bannerFocus'
 
 const props = defineProps({
   centre: { type: Object, required: true },
@@ -18,6 +19,7 @@ const isExternal = computed(() => /^(https?:|mailto:|tel:|#)/.test(href.value))
       :alt="centre.title"
       loading="lazy"
       decoding="async"
+      :style="{ objectPosition: bannerFocus(centre.image, 'card') }"
     />
     <div class="centre-card-content">
       <h3>{{ centre.title }}</h3>

@@ -1,4 +1,5 @@
 <script setup>
+import { bannerFocus } from '../../Utils/bannerFocus'
 import { computed, ref } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import EmptyState from '../../Components/EmptyState.vue'
@@ -229,7 +230,8 @@ function scrollTo(id) {
                   v-if="centre.image"
                   :src="centre.image"
                   :alt="centre.title"
-                  class="h-full w-full object-cover object-right"
+                  class="h-full w-full object-cover"
+                  :style="{ objectPosition: bannerFocus(centre.image, 'hero') }"
                 />
                 <div v-else class="flex h-full items-center justify-center">
                   <span class="grid size-28 place-items-center rounded-full bg-white/70 outline outline-8 outline-white/80">

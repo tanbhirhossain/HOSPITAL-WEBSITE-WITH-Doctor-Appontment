@@ -1,4 +1,5 @@
 <script setup>
+import { bannerFocus } from '../../Utils/bannerFocus'
 import { computed, ref } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import EmptyState from '../../Components/EmptyState.vue'
@@ -300,7 +301,8 @@ function centreIcon(centre, index) {
                   v-if="featured.image"
                   :src="featured.image"
                   :alt="featured.title"
-                  class="absolute inset-0 h-full w-full object-cover object-right"
+                  class="absolute inset-0 h-full w-full object-cover"
+                  :style="{ objectPosition: bannerFocus(featured.image, 'wide') }"
                 />
                 <UiIcon v-else name="sparkles" class="size-12 text-neutral-400" />
                 <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium leading-4 text-neutral-950">
@@ -398,7 +400,8 @@ function centreIcon(centre, index) {
                 v-if="featured.image"
                 :src="featured.image"
                 :alt="featured.title"
-                class="h-full w-full object-cover object-right"
+                class="h-full w-full object-cover"
+                :style="{ objectPosition: bannerFocus(featured.image, 'hero') }"
               />
               <UiIcon v-else name="image" class="size-12 text-neutral-400" />
             </div>

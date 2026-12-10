@@ -1,4 +1,5 @@
 <script setup>
+import { bannerFocus } from '../../Utils/bannerFocus'
 import { computed, ref } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import EmptyState from '../../Components/EmptyState.vue'
@@ -264,7 +265,8 @@ function doctorAvailability(doctor) {
                   <img
                     :src="department.image || hero?.image || '/assets/images/pages/department-consultation.jpg'"
                     :alt="department.name"
-                    class="h-full w-full object-cover object-right"
+                    class="h-full w-full object-cover"
+                    :style="{ objectPosition: bannerFocus(department.image || hero?.image, 'hero') }"
                   />
                   <div class="absolute left-10 top-14 flex size-36 items-center justify-center rounded-full bg-white/30 outline outline-8 outline-offset-[-8px] outline-white/80 md:size-44">
                     <UiIcon name="heart" class="size-16 text-white md:size-20" />
@@ -447,7 +449,8 @@ function doctorAvailability(doctor) {
                     v-if="department.image || hero?.image"
                     :src="department.image || hero?.image"
                     :alt="`${department.name} care`"
-                    class="h-full w-full rounded-2xl object-cover object-right"
+                    class="h-full w-full rounded-2xl object-cover"
+                    :style="{ objectPosition: bannerFocus(department.image || hero?.image, 'hero') }"
                   />
                   <div v-else class="flex flex-col items-center gap-4 text-neutral-500">
                     <UiIcon name="scan" class="size-12" />
@@ -892,7 +895,8 @@ function doctorAvailability(doctor) {
                     :src="centre.image"
                     :alt="centre.title"
                     loading="lazy"
-                    class="h-56 w-full rounded-xl object-cover object-right"
+                    class="h-56 w-full rounded-xl object-cover"
+                    :style="{ objectPosition: bannerFocus(centre.image, 'wide') }"
                   />
                   <h3 class="pt-2 text-2xl font-semibold leading-8 text-neutral-950">{{ centre.title }}</h3>
                   <p v-if="centre.description" class="text-base leading-6 text-neutral-500">{{ centre.description }}</p>
