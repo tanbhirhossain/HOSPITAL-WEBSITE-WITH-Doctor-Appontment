@@ -47,6 +47,21 @@ const heroParts = computed(() => hero.value.title_parts ?? { before: '', highlig
  */
 function splitHighlight(title, highlight) {
   const text = typeof title === 'string' ? title : ''
+
+  // A phrase wrapped in **double asterisks** inside the heading is rendered in
+  // brand red and the markers are stripped, so the whole headline is authored
+  // in one field: "Advanced care, delivered with **a steady hand.**"
+  const marked = text.match(/\*\*([^*]+)\*\*/)
+
+  if (marked && marked.index !== undefined) {
+    return {
+      before: text.slice(0, marked.index).replace(/\*\*/g, ''),
+      highlight: marked[1].trim(),
+      after: text.slice(marked.index + marked[0].length).replace(/\*\*/g, ''),
+    }
+  }
+
+  // No inline markup: fall back to the separate highlight phrase field.
   const phrase = typeof highlight === 'string' ? highlight.trim() : ''
 
   if (!phrase || !text) {
@@ -221,7 +236,14 @@ const periods = ['weekly', 'monthly', 'yearly']
           v-if="quickActions.length"
           class="quick-actions mt-16 grid grid-cols-2 gap-3 px-5 pb-8 sm:px-8 lg:absolute lg:bottom-[100px] lg:mt-0 lg:grid-cols-4 lg:gap-6 lg:px-0 lg:pb-0"
         >
-          <a v-for="action in quickActions" :key="action.id" class="quick-action-card min-w-0" :href="action.url">
+          <a
+                v-for="action in quickActions"
+                :key="action.id"
+                class="quick-action-card min-w-0"
+                :href="action.url"
+                :target="/^https?:/i.test(action.url) ? '_blank' : null"
+                :rel="/^https?:/i.test(action.url) ? 'noopener noreferrer' : null"
+              >
             <span class="max-w-[150px] text-[18px] leading-[1.35]">
               <template v-for="(line, lineIndex) in action.label_lines" :key="lineIndex">
                 <br v-if="lineIndex > 0" />{{ line }}

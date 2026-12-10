@@ -33,6 +33,9 @@ class CentreRepository extends BaseRepository implements CentreRepositoryInterfa
                 return [
                     'id' => $centre->id,
                     'title' => $title,
+                    // `card_line` is the hub wording; `description` stays the
+                    // longer paragraph used on the centre's own page.
+                    'card_line' => is_array($centre->payload) ? ($centre->payload['card_line'] ?? null) : null,
                     'slug' => $centre->slug,
                     'description' => $description,
                     'image' => $centre->imageUrl ?: $centre->image,

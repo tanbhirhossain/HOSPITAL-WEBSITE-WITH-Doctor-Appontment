@@ -92,6 +92,9 @@ class FrontCentreController extends Controller
                 'link_url' => $centre->link_url,
                 'link_label' => Localized::pick($centre->link_label, $centre->translations, 'link_label'),
                 'url' => $centre->slug ? route('centres.show', $centre->slug, false) : null,
+                // The centre's hero sub-line lives in the row's payload so the
+                // same `description` keeps working in lists and meta tags.
+                'subline' => is_array($centre->payload) ? ($centre->payload['subline'] ?? null) : null,
             ],
             'identity' => $own['identity'],
             'faqs' => $own['faq'],

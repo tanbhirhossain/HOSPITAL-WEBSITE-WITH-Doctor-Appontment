@@ -16,8 +16,9 @@ class DepartmentContent extends Model
     public const CONDITION = 'condition';
     public const PACKAGE = 'package';
     public const FAQ = 'faq';
+    public const TECHNOLOGY = 'technology';
 
-    public const TYPES = [self::SERVICE, self::CONDITION, self::PACKAGE, self::FAQ];
+    public const TYPES = [self::SERVICE, self::CONDITION, self::PACKAGE, self::FAQ, self::TECHNOLOGY];
 
     protected $fillable = [
         'department_id',

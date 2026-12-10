@@ -132,7 +132,7 @@ function symptomIcon(symptom) {
                 </span>
                 <span class="inline-flex items-center gap-2 text-xs leading-4 text-neutral-500">
                   <UiIcon name="map-pin" class="size-4 text-neutral-900" />
-                  Dhaka, Bangladesh
+                  {{ props.contact?.address || 'Cha-80/3, Shadhinota Sarani, Progati Sarani Road, Uttar Badda, Dhaka-1212' }}
                 </span>
               </div>
             </div>

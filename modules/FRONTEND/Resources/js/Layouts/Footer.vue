@@ -62,7 +62,6 @@ const email = computed(() => settings.value.email || 'care@amzhospital.com')
           <Link href="/news">News</Link>
           <a :href="`mailto:${email}`">Contact us</a>
           <Link href="/about">Careers</Link>
-          <Link href="/blogs">Journal</Link>
         </div>
 
         <div class="footer-column">

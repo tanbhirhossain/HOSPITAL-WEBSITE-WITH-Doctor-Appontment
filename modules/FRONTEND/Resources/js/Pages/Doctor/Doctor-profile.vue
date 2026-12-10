@@ -89,7 +89,8 @@ const experienceLabel = computed(() => {
 
   const label = String(props.doctor?.experience_label ?? '').trim()
 
-  return label || 'Not recorded'
+  // Doc 9.1 item 9: hide the field rather than printing "Not recorded".
+  return label || ''
 })
 
 function formatClock(value) {
@@ -344,16 +345,16 @@ function confirmAppointment() {
             <path d="M12 2.7l2.9 6 6.6.8-4.8 4.5 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.8z" />
           </svg>
         </div>
-        <p class="text-sm leading-5 text-neutral-500">Verified reviews shown if available</p>
+        <p class="text-sm leading-5 text-neutral-500">Patient feedback is collected after a confirmed visit.</p>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div
           v-for="card in [
-            { label: 'Specialty', value: doctor.specialty || 'Not recorded', icon: 'stethoscope' },
-            { label: 'Department', value: doctor.department?.name || 'Not recorded', icon: 'hospital' },
+            { label: 'Specialty', value: doctor.specialty || '', icon: 'stethoscope' },
+            { label: 'Department', value: doctor.department?.name || '', icon: 'hospital' },
             { label: 'Experience', value: experienceLabel, icon: 'clock' },
-          ]"
+          ].filter((card) => card.value)"
           :key="card.label"
           class="flex flex-col gap-1 rounded-2xl bg-gray-50 p-4 outline outline-1 outline-neutral-200"
         >
@@ -428,11 +429,12 @@ function confirmAppointment() {
                   </article>
                 </div>
 
+                <!-- Doc 9.1 item 9: admin-facing text is not shown to patients. -->
                 <EmptyState
                   v-else
                   class="mt-6"
-                  title="No focus areas listed yet"
-                  description="Expertise areas added in the admin panel appear here."
+                  title="Focus areas are being updated"
+                  description="Please call 10699 and our team will help you with this consultant's areas of expertise."
                   compact
                 />
 
@@ -451,11 +453,11 @@ function confirmAppointment() {
                 <div class="mt-4 flex flex-col gap-2">
                   <div
                     v-for="row in [
-                      { label: 'Specialty', value: doctor.specialty || 'Not recorded', icon: 'stethoscope' },
+                      { label: 'Specialty', value: doctor.specialty || '', icon: 'stethoscope' },
                       { label: 'Consultation', value: 'In-person', icon: 'users' },
-                      { label: 'Location', value: doctor.location || doctor.hospital || 'Not recorded', icon: 'map-pin' },
+                      { label: 'Location', value: doctor.location || doctor.hospital || '', icon: 'map-pin' },
                       { label: 'Next available', value: nextAvailable, icon: 'clock' },
-                    ]"
+                    ].filter((row) => row.value)"
                     :key="row.label"
                     class="flex items-center gap-3 rounded-xl bg-gray-50 p-3"
                   >

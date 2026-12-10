@@ -97,6 +97,19 @@ class PageSectionPresenter
      */
     public static function splitHighlight(string $title, string $highlight): array
     {
+        // A phrase wrapped in **double asterisks** marks the brand-red part
+        // inline, so a heading can be authored in a single field:
+        // "Turning hope into **Life**". The markers are stripped on render.
+        if (preg_match('/\*\*(.+?)\*\*/', $title, $m, PREG_OFFSET_CAPTURE) === 1) {
+            $offset = $m[0][1];
+
+            return [
+                'before' => str_replace('**', '', substr($title, 0, $offset)),
+                'highlight' => trim($m[1][0]),
+                'after' => str_replace('**', '', substr($title, $offset + strlen($m[0][0]))),
+            ];
+        }
+
         if ($highlight === '' || ! str_contains($title, $highlight)) {
             return ['before' => $title, 'highlight' => null, 'after' => ''];
         }

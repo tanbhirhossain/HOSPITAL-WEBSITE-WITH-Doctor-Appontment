@@ -8,13 +8,10 @@ const props = defineProps({
   package: { type: Object, required: true },
 })
 
-const rows = computed(() => {
+// Doc 7.2: one price per package. Weekly / Monthly / Yearly is gone.
+const price = computed(() => {
   const prices = props.package.prices || {}
-  return [
-    { period: 'Weekly', amount: prices.weekly },
-    { period: 'Monthly', amount: prices.monthly },
-    { period: 'Yearly', amount: prices.yearly },
-  ].filter((row) => row.amount !== null && row.amount !== undefined && row.amount !== '')
+  return prices.monthly || prices.yearly || prices.weekly || null
 })
 
 function formatPrice(value) {
@@ -47,12 +44,21 @@ function formatPrice(value) {
           </div>
         </div>
 
-        <dl v-if="rows.length" class="mt-10 divide-y divide-neutral-100 overflow-hidden rounded-2xl border border-neutral-200">
-          <div v-for="row in rows" :key="row.period" class="flex items-center justify-between gap-4 px-5 py-4">
-            <dt class="text-sm font-medium text-neutral-600">{{ row.period }}</dt>
-            <dd class="text-lg font-semibold tabular-nums text-neutral-950">{{ formatPrice(row.amount) }}</dd>
+        <dl class="mt-10 divide-y divide-neutral-100 overflow-hidden rounded-2xl border border-neutral-200">
+          <div class="flex items-center justify-between gap-4 px-5 py-4">
+            <dt class="text-sm font-medium text-neutral-600">Price</dt>
+            <dd class="text-lg font-semibold tabular-nums text-neutral-950">
+              {{ price ? formatPrice(price) : 'On request' }}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 px-5 py-4">
+            <dt class="text-sm font-medium text-neutral-600">Preparation</dt>
+            <dd class="text-right text-sm text-neutral-600">Come fasting for 8–12 hours. Water is allowed. Bring old reports.</dd>
           </div>
         </dl>
+        <p class="mt-3 text-sm leading-6 text-neutral-500">
+          Prices are in Taka (BDT) and may change. Please confirm at the counter or call 10699 before your visit.
+        </p>
 
         <div class="mt-10 flex flex-wrap gap-3">
           <Link

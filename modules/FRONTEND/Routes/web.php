@@ -93,6 +93,8 @@ Route::middleware(['web'])->group(function (): void {
     // `route('about')` call failed. They now have distinct paths.
     Route::get('/emergency', [PageController::class, 'emergency'])->name('emergency');
     Route::get('/about', [PageController::class, 'about'])->name('about');
+    Route::get('/blood/home-collections', [PageController::class, 'homeCollection'])
+        ->name('home-collection');
     Route::get('/appointments/guide', [PageController::class, 'appointmentsGuide'])
         ->name('appointments.guide');
 

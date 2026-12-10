@@ -17,6 +17,7 @@ const props = defineProps({
   doctors: { type: Array, default: () => [] },
   services: { type: Array, default: () => [] },
   conditions: { type: Array, default: () => [] },
+  technology: { type: Array, default: () => [] },
   packages: { type: Array, default: () => [] },
   faqs: { type: Array, default: () => [] },
   related: { type: Array, default: () => [] },
@@ -114,7 +115,7 @@ const locationRows = computed(() => {
   return rows
 })
 
-const techItems = computed(() => props.services.filter((item) => item.body).slice(0, 3))
+const techItems = computed(() => props.technology.slice(0, 6))
 
 const recommended = computed(() => props.doctors.slice(0, 3))
 const relatedCentres = computed(() => props.centres.slice(0, 2))
@@ -123,19 +124,19 @@ const CONDITION_ICONS = ['heart', 'activity', 'waves', 'heart-pulse', 'clipboard
 const SERVICE_ICONS = ['heart', 'activity', 'scan', 'clipboard', 'image', 'flask']
 
 const expectations = [
-  { icon: 'search', title: 'Choose Your Specialist', body: 'Explore care options and find a profile that fits your next step.' },
-  { icon: 'calendar', title: 'Book Your Appointment', body: 'Choose an available appointment path through AMZ.' },
-  { icon: 'stethoscope', title: 'Consultation & Evaluation', body: 'Share your concerns and discuss appropriate next steps.' },
-  { icon: 'waves', title: 'Follow-up Care', body: 'Continue with a care plan shaped around your needs.' },
+  { icon: 'search', title: 'Choose Your Specialist', body: 'See profiles and chamber times for this department.' },
+  { icon: 'calendar', title: 'Book Your Appointment', body: 'Book online, or call 10699 for a serial.' },
+  { icon: 'stethoscope', title: 'Consultation & Evaluation', body: 'Share your problem; tests may be advised.' },
+  { icon: 'waves', title: 'Follow-up Care', body: 'Continue your plan, with reports kept together at AMZ.' },
 ]
 
 const checklist = [
-  'Previous Medical Reports',
-  'Current Medication List',
-  'Relevant Test Results',
-  'Identification Documents',
-  'Appointment Confirmation',
-  'Comfortable Clothing',
+  'Old prescriptions and reports',
+  'List of medicines you take now',
+  'X-ray, CT or MRI films / CDs',
+  'NID or birth certificate',
+  'Appointment SMS',
+  'Come 15 minutes early',
 ]
 
 function scrollTo(id) {
@@ -246,11 +247,11 @@ function doctorAvailability(doctor) {
                   <div class="flex flex-wrap items-center gap-6 pt-3">
                     <span class="inline-flex items-center gap-2 pr-8 text-sm leading-5 text-neutral-500">
                       <UiIcon name="users" class="size-4" />
-                      <span>Available<br />Specialists</span>
+                      <span>Experienced<br />Specialists</span>
                     </span>
                     <span class="inline-flex items-center gap-2 pr-8 text-sm leading-5 text-neutral-500">
                       <UiIcon name="scan" class="size-4" />
-                      <span>Advanced<br />Diagnostics</span>
+                      <span>Tests<br />In-house</span>
                     </span>
                     <span class="inline-flex items-center gap-2 text-sm leading-5 text-neutral-500">
                       <UiIcon name="heart" class="size-4" />
@@ -274,8 +275,8 @@ function doctorAvailability(doctor) {
                     </p>
                     <div class="mt-3 flex items-center gap-5 text-sm font-medium leading-5 text-neutral-950">
                       <span>Diagnosis</span>
-                      <span>treatment</span>
-                      <span>Prevention</span>
+                      <span>Treatment</span>
+                      <span>Follow-up</span>
                     </div>
                   </div>
                 </div>
@@ -329,7 +330,7 @@ function doctorAvailability(doctor) {
                 Is This the Right Department for You?
               </h2>
               <p class="mt-4 max-w-[930px] text-lg leading-8 text-neutral-500">
-                If you're experiencing or seeking care for any of the following concerns, this department may be a place to start.
+                If you have any of these problems, this department is a good place to start.
               </p>
 
               <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -487,7 +488,7 @@ function doctorAvailability(doctor) {
                     Meet Our {{ department.name }} Specialists
                   </h2>
                   <p class="mt-4 text-lg leading-7 text-neutral-500">
-                    Connect with experienced specialists providing care through this department.
+                    Meet the specialists who see patients in this department.
                   </p>
                 </div>
                 <Link href="/find-doctor" class="inline-flex h-9 items-center gap-4 text-sm font-medium leading-5 text-red-600">
@@ -560,7 +561,7 @@ function doctorAvailability(doctor) {
                   Not Sure Which Specialist to Choose?
                 </h2>
                 <p class="pt-1 text-lg leading-8 text-neutral-500">
-                  Tell us what type of care you are looking for and explore specialists within this department.
+                  Tell us what you need and we will suggest a specialist.
                 </p>
                 <div class="flex flex-wrap justify-center gap-2 pt-5">
                   <button type="button" class="h-9 rounded-md bg-neutral-900 px-4 text-sm font-medium leading-5 text-neutral-50" @click="scrollTo('#conditions')">

@@ -28,10 +28,10 @@ defineProps({
                 Health Resources
               </span>
               <h1 class="max-w-[672px] text-4xl font-semibold leading-10 text-neutral-950 md:text-5xl">
-                Essential Health Blogs
+                Health Guides You Can Trust
               </h1>
               <p class="max-w-[576px] text-base leading-7 text-neutral-500">
-                Explore practical, easy-to-understand guides designed to help patients and families make informed health decisions.
+                Simple, practical guides from AMZ doctors to help you and your family make informed health decisions.
               </p>
             </div>
 
@@ -66,7 +66,7 @@ defineProps({
                 Watch &amp; Learn
               </h2>
               <p class="max-w-[576px] text-base leading-7 text-neutral-500">
-                Short, clear videos that help patients understand conditions, treatments, and hospital services.
+                Short videos from AMZ doctors on common problems, treatments and hospital services.
               </p>
             </div>
 
@@ -109,27 +109,27 @@ defineProps({
                   Your Health. Reliable Information.
                 </h2>
                 <p class="mt-3 max-w-[768px] text-base leading-7 text-neutral-500">
-                  All health library content is reviewed by qualified healthcare professionals to help you learn with confidence and clarity.
+                  Every article is reviewed by an AMZ doctor before it is published.
                 </p>
               </div>
               <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
                 <div class="flex items-center justify-center gap-3 rounded-2xl bg-white px-5 py-4 outline outline-1 outline-neutral-200">
                   <UiIcon name="check-circle" class="size-5 text-red-600" />
-                  <span class="text-base font-medium text-neutral-950">Medically Reviewed</span>
+                  <span class="text-base font-medium text-neutral-950">Doctor Reviewed</span>
                 </div>
                 <div class="flex items-center justify-center gap-3 rounded-2xl bg-white px-5 py-4 outline outline-1 outline-neutral-200">
                   <UiIcon name="users" class="size-5 text-red-600" />
-                  <span class="text-base font-medium text-neutral-950">Expert Contributors</span>
+                  <span class="text-base font-medium text-neutral-950">Written by AMZ Specialists</span>
                 </div>
                 <div class="flex items-center justify-center gap-3 rounded-2xl bg-white px-5 py-4 outline outline-1 outline-neutral-200">
                   <UiIcon name="book" class="size-5 text-red-600" />
-                  <span class="text-base font-medium text-neutral-950">Patient-Focused Information</span>
+                  <span class="text-base font-medium text-neutral-950">Easy to Understand</span>
                 </div>
               </div>
               <div class="flex w-full items-start gap-3 rounded-2xl bg-white px-5 py-4 outline outline-1 outline-neutral-900/30">
                 <UiIcon name="info" class="mt-0.5 size-5 shrink-0 text-neutral-900" />
                 <p class="text-sm leading-6 text-neutral-500">
-                  This content is for educational purposes and should not replace professional medical advice.
+                  This information is for general awareness only. It does not replace a doctor's advice.
                 </p>
               </div>
             </div>

@@ -85,16 +85,106 @@ function openEdit(slide: Slide) {
 }
 
 /**
- * A highlight phrase only colours text that exists inside the heading. When
- * the two do not overlap nothing is emphasised, which used to fail silently -
- * this drives a visible warning under the field instead.
+ * The highlight only ever colours a phrase that already exists inside the
+ * heading, so the two fields are kept in sync here rather than left to
+ * chance: a phrase that is not part of the heading would silently render
+ * nothing on the homepage.
  */
-const highlightMismatch = computed(() => {
-    const heading = String(form.heading_title ?? '').trim().toLowerCase();
-    const phrase = String(form.highlight_text ?? '').trim().toLowerCase();
+const headingText = computed(() => String(form.heading_title ?? ''));
 
-    return phrase !== '' && heading !== '' && !heading.includes(phrase);
+const highlightPhrase = computed(() => String(form.highlight_text ?? '').trim());
+
+/** True when the typed phrase is not present in the heading. */
+const highlightMismatch = computed(
+    () =>
+        highlightPhrase.value !== '' &&
+        headingText.value.trim() !== '' &&
+        !headingText.value.toLowerCase().includes(highlightPhrase.value.toLowerCase()),
+);
+
+/**
+ * The heading with the highlight marked, so the editor sees the result on the
+ * homepage without saving first.
+ */
+const headingPreview = computed(() => {
+    const heading = headingText.value;
+
+    // Inline **markup** wins, mirroring what the homepage does.
+    const marked = heading.match(/\*\*([^*]+)\*\*/);
+
+    if (marked && marked.index !== undefined) {
+        return {
+            before: heading.slice(0, marked.index).replace(/\*\*/g, ''),
+            highlight: marked[1].trim(),
+            after: heading.slice(marked.index + marked[0].length).replace(/\*\*/g, ''),
+        };
+    }
+
+    const phrase = highlightPhrase.value;
+
+    if (!phrase || !heading) {
+        return { before: heading, highlight: null, after: '' };
+    }
+
+    const at = heading.toLowerCase().indexOf(phrase.toLowerCase());
+
+    if (at === -1) {
+        return { before: heading, highlight: null, after: '' };
+    }
+
+    return {
+        before: heading.slice(0, at),
+        highlight: heading.slice(at, at + phrase.length),
+        after: heading.slice(at + phrase.length),
+    };
 });
+
+/**
+ * Every run of words in the heading that can be picked as the highlight.
+ * Selecting one sets the phrase to the heading's exact wording, which is why
+ * a mismatch is never produced by using this control.
+ */
+const highlightOptions = computed(() => {
+    const heading = headingText.value;
+    const words = [...heading.matchAll(/\S+/g)];
+
+    if (!words.length) {
+        return [];
+    }
+
+    const ranges: Array<{ start: number; end: number }> = [];
+    const maxSpan = 6;
+
+    for (let i = 0; i < words.length; i += 1) {
+        for (let span = 1; span <= maxSpan && i + span <= words.length; span += 1) {
+            const first = words[i];
+            const last = words[i + span - 1];
+            ranges.push({
+                start: first.index ?? 0,
+                end: (last.index ?? 0) + last[0].length,
+            });
+        }
+    }
+
+    const seen = new Set<string>();
+
+    return ranges
+        .map(({ start, end }) => heading.slice(start, end))
+        .filter((text) => {
+            const key = text.toLowerCase();
+
+            if (seen.has(key)) return false;
+
+            seen.add(key);
+
+            return true;
+        });
+});
+
+function toggleHighlight(option: string): void {
+    form.highlight_text =
+        highlightPhrase.value.toLowerCase() === option.toLowerCase() ? '' : option;
+}
 
 /** True once the media library actually holds a file for this slide. */
 const hasUploadedImage = ref(false);
@@ -297,7 +387,7 @@ function confirmDelete() {
 
                 <FormField
                     label="Heading Title"
-                    hint="Shown as the homepage headline while this slide is on screen. Leave empty to keep the default site heading."
+                    hint="Type the headline. Wrap any part in **double asterisks** to show it in brand red, e.g. Advanced care, delivered with **a steady hand.** Leave empty to keep the default site heading."
                     :error="form.errors.heading_title"
                 >
                     <template #default="{ id, describedBy }">
@@ -310,12 +400,32 @@ function confirmDelete() {
                             :aria-describedby="describedBy"
                             :invalid="Boolean(form.errors.heading_title)"
                         />
+
+                        <!-- Live preview of the headline, with the highlight applied. -->
+                        <div
+                            v-if="headingText.trim()"
+                            class="rounded-lg border border-border bg-muted/40 px-3 py-2.5"
+                        >
+                            <p class="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                                Homepage preview
+                            </p>
+                            <p class="mt-1 text-sm leading-snug text-foreground">
+                                <template v-if="headingPreview.highlight">
+                                    {{ headingPreview.before
+                                    }}<em class="font-semibold not-italic text-amz-red">{{
+                                        headingPreview.highlight
+                                    }}</em
+                                    >{{ headingPreview.after }}
+                                </template>
+                                <template v-else>{{ headingPreview.before }}</template>
+                            </p>
+                        </div>
                     </template>
                 </FormField>
 
                 <FormField
-                    label="Highlight phrase"
-                    hint="Optional. A phrase inside the heading above that renders in brand red, e.g. a steady hand."
+                    label="Highlight phrase (optional)"
+                    hint="Only used when the heading has no **markers**. Pick the words to show in brand red."
                     :error="form.errors.highlight_text"
                 >
                     <template #default="{ id, describedBy }">
@@ -326,9 +436,27 @@ function confirmDelete() {
                             :aria-describedby="describedBy"
                             :invalid="Boolean(form.errors.highlight_text)"
                         />
+
+                        <div v-if="highlightOptions.length" class="flex flex-wrap gap-1.5">
+                            <button
+                                v-for="option in highlightOptions"
+                                :key="option"
+                                type="button"
+                                class="rounded-full border px-2.5 py-1 text-xs transition"
+                                :class="
+                                    highlightPhrase.toLowerCase() === option.toLowerCase()
+                                        ? 'border-amz-red bg-amz-red/10 font-medium text-amz-red'
+                                        : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                                "
+                                @click="toggleHighlight(option)"
+                            >
+                                {{ option }}
+                            </button>
+                        </div>
+
                         <p v-if="highlightMismatch" class="text-xs leading-snug text-amber-600">
-                            This phrase does not appear in the heading above, so nothing will be
-                            highlighted. Type it exactly as it reads in the heading.
+                            "{{ highlightPhrase }}" is not part of the heading above, so nothing
+                            will be highlighted. Pick a phrase from the list instead.
                         </p>
                     </template>
                 </FormField>

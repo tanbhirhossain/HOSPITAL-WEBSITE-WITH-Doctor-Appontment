@@ -175,7 +175,7 @@ function bookDoctor(doctor) {
                   v-model="query"
                   type="search"
                   class="w-full bg-transparent py-3.5 text-base text-gray-900 placeholder:text-gray-900/50 focus:outline-none"
-                  placeholder="Search by Doctor Name, Specialty, or Department"
+                  placeholder="Search by doctor name, department or problem"
                   aria-label="Search doctors"
                 />
               </div>

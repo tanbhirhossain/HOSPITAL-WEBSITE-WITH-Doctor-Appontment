@@ -403,8 +403,8 @@ function startOver() {
             </h1>
             <p class="mt-4 max-w-[672px] text-base leading-7 text-neutral-500 md:text-lg md:leading-8">
               {{ step === 5
-                ? "Your appointment has been successfully scheduled. We've sent your confirmation details and our team is ready to support you."
-                : 'Schedule your consultation with our experienced specialists in just a few simple steps.' }}
+                ? "Thank you. Your appointment request is received. You will get an SMS with your serial. For changes, call 10699."
+                : 'Choose your department, doctor and time, and get your serial in a few simple steps.' }}
             </p>
           </div>
 
@@ -470,7 +470,7 @@ function startOver() {
                 :title="dept.description"
               >{{ dept.description }}</p>
               <span class="mt-3 block text-xs text-neutral-400">
-                {{ dept.doctors_count ?? 0 }} consultants
+                {{ dept.doctors_count === 1 ? '1 consultant' : `${dept.doctors_count ?? 0} consultants` }}
               </span>
             </button>
           </div>
@@ -1148,7 +1148,7 @@ function startOver() {
               Appointment Confirmed!
             </p>
             <p class="mt-4 max-w-[672px] px-12 text-center text-lg leading-8 text-neutral-500">
-              Your appointment has been successfully scheduled. We've sent your confirmation
+              Thank you. Your appointment request is received. We've sent your confirmation
               details and our team is ready to support you.
             </p>
           </div>
@@ -1235,8 +1235,8 @@ function startOver() {
           </div>
 
           <p class="mt-6 text-center text-base font-medium leading-6">
-            <span class="text-neutral-500">Need help? </span>
-            <a href="tel:10699" class="text-red-600">Contact Patient Care →</a>
+            <span class="text-neutral-500">Prefer to talk? Call </span>
+            <a href="tel:10699" class="text-red-600">10699 for a serial →</a>
           </p>
         </section>
       </div>

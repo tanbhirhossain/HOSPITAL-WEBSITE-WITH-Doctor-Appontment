@@ -29,7 +29,11 @@ const { section: chrome } = usePageCopy(() => props.copy)
 
 const isGuide = computed(() => props.section?.key === 'appointments_guide')
 
+// Doc 9.1 item 7: the "Trusted by 300K+" badge must carry a verified
+// figure. It is still unconfirmed, so `hide_trust_badge` in the hero
+// payload suppresses the badge instead of publishing an unverified count.
 const trustBadge = computed(() => {
+  if (chrome('hero', {}).payload?.hide_trust_badge) return ''
   const stat = props.stats.find((item) => /patient/i.test(String(item.label || ''))) || props.stats[0]
   if (!stat?.value) return null
   const label = String(stat.label || '').toLowerCase()

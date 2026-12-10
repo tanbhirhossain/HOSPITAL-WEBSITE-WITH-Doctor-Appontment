@@ -1,0 +1,1 @@
+import{z as c,c as u,I as a,K as l}from"./app-2AJnvbf2.js";function m(){const t=c(),e=u(()=>t.props.locale||"en");function n(o){typeof document>"u"||(document.documentElement.lang=o==="bn"?"bn":"en",document.documentElement.classList.toggle("locale-bn",o==="bn"))}return a(()=>n(e.value)),l(e,n),{locale:e}}export{m as u};

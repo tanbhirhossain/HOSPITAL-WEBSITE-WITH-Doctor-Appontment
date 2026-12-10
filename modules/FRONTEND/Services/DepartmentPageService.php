@@ -89,6 +89,7 @@ class DepartmentPageService
             // copy falls back rather than inventing entries.
             'services' => $this->content($department->id, DepartmentContent::SERVICE),
             'conditions' => $this->content($department->id, DepartmentContent::CONDITION),
+            'technology' => $this->content($department->id, DepartmentContent::TECHNOLOGY),
             'packages' => $this->content($department->id, DepartmentContent::PACKAGE),
             'faqs' => $this->content($department->id, DepartmentContent::FAQ),
             'related' => $this->related($department),

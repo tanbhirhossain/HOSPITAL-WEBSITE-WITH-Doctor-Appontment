@@ -1,13 +1,20 @@
 <script setup>
+import { computed } from 'vue'
 import UiIcon from './UiIcon.vue'
 
 // Props must be captured into a binding: `<script setup>` only auto-exposes
 // them to the template, so a helper down here has to read `props.*`.
 const props = defineProps({
   package: { type: Object, required: true },
-  period: { type: String, default: 'monthly' },
   currency: { type: String, default: 'BDT' },
 })
+
+// One price per package now: the doc removed the weekly / monthly / yearly
+// switch, and prices are pending confirmation, so an empty price falls back
+// to a plain note instead of a made-up figure.
+const price = computed(() =>
+  props.package.prices?.monthly || props.package.prices?.yearly || props.package.prices?.weekly || null,
+)
 
 function formatPrice(value) {
   if (value === null || value === undefined || value === '') return null
@@ -23,7 +30,8 @@ function formatPrice(value) {
     </div>
     <h3>{{ package.title }}</h3>
     <p>{{ package.summary }}</p>
-    <strong v-if="formatPrice(package.prices?.[period])">{{ formatPrice(package.prices?.[period]) }}</strong>
+    <strong v-if="formatPrice(price)">{{ formatPrice(price) }}</strong>
+    <small v-else class="package-price-note">Price on request</small>
     <a :href="package.link_url || '#'">See Package</a>
   </article>
 </template>

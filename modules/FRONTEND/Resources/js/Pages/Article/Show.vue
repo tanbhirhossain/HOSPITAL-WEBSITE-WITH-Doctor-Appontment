@@ -120,7 +120,7 @@ const paragraphs = (text) =>
                 <div class="flex items-start gap-3 rounded-2xl bg-neutral-100/60 p-5 outline outline-1 outline-neutral-200">
                   <UiIcon name="info" class="mt-0.5 size-5 shrink-0 text-neutral-900" />
                   <p class="text-base leading-7 text-neutral-950">
-                    This content is for educational purposes and should not replace professional medical advice.
+                    This information is for general awareness only. It does not replace a doctor's advice.
                   </p>
                 </div>
               </div>

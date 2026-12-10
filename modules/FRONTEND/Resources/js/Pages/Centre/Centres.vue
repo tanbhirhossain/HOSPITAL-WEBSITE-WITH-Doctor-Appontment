@@ -247,13 +247,13 @@ function centreIcon(centre, index) {
         <section v-if="differenceItems.length" class="bg-neutral-50 py-20" aria-labelledby="difference-heading">
           <div class="mx-auto w-full max-w-[1216px] px-4 sm:px-8">
             <p class="text-xs font-semibold uppercase leading-4 tracking-[4.80px] text-red-600">
-              A clearer care model
+              {{ differenceBlock.badge }}
             </p>
             <h2 id="difference-heading" class="mt-3 max-w-[720px] text-4xl font-semibold leading-10 text-neutral-950 lg:text-5xl lg:leading-[48px]">
-              What Makes a Center of Excellence Different?
+              {{ differenceBlock.title }}
             </h2>
             <p class="mt-4 max-w-[640px] text-lg leading-8 text-neutral-500">
-              A Center of Excellence brings focused expertise and coordinated care together around a specific area of healthcare.
+              {{ differenceBlock.subtitle }}
             </p>
 
             <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -312,8 +312,8 @@ function centreIcon(centre, index) {
                   Center of Excellence
                 </p>
                 <h3 class="text-2xl font-semibold leading-8 text-neutral-950">{{ featured.title }}</h3>
-                <p v-if="featured.description" class="text-sm leading-6 text-neutral-500">
-                  {{ featured.description }}
+                <p v-if="featured.card_line || featured.description" class="text-sm leading-6 text-neutral-500">
+                  {{ featured.card_line || featured.description }}
                 </p>
                 <span class="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium leading-5 text-red-600">
                   Explore Center
@@ -337,8 +337,8 @@ function centreIcon(centre, index) {
                 </span>
                 <span class="flex min-w-0 flex-1 flex-col justify-center gap-1 p-5">
                   <strong class="text-lg font-semibold leading-7 text-neutral-950">{{ centre.title }}</strong>
-                  <span v-if="centre.description" class="line-clamp-2 text-sm leading-5 text-neutral-500">
-                    {{ centre.description }}
+                  <span v-if="centre.card_line || centre.description" class="line-clamp-2 text-sm leading-5 text-neutral-500">
+                    {{ centre.card_line || centre.description }}
                   </span>
                   <span class="pt-1 text-sm font-medium leading-5 text-red-600">
                     Explore Center →

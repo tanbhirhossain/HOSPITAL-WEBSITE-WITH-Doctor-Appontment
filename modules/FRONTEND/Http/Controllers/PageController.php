@@ -40,6 +40,23 @@ class PageController extends Controller
         ]);
     }
 
+    /**
+     * Home sample collection. Copy comes from `home_collection.*` page
+     * sections; the request form posts to the appointment store so a
+     * collection request lands in the same queue as any other booking.
+     */
+    public function homeCollection(): Response
+    {
+        return Inertia::render('FRONTEND::HomeCollection', [
+            'copy' => PageContent::copy('home_collection'),
+            'contact' => [
+                'hotline' => PageContent::setting('hotline.number', '10699'),
+                'email' => PageContent::setting('email', 'info@amzhospitalbd.com'),
+                'address' => PageContent::setting('address')
+                    ?: 'Cha-80/3, Shadhinota Sarani, Progati Sarani Road, Uttar Badda, Dhaka-1212',
+            ],
+        ]);
+    }
     public function emergency(): Response
     {
         $services = PageContent::tableReady('emergency_services')

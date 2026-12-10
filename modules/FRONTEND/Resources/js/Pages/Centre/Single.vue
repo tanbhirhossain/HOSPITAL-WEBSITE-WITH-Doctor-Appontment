@@ -48,7 +48,7 @@ const ctaChrome = computed(() => chrome('cta', {
 }))
 
 const title = computed(() => props.centre?.title ?? 'Centre not found')
-const lead = computed(() => props.centre?.description || '')
+const lead = computed(() => props.centre?.subline || props.centre?.description || '')
 const body = computed(() => props.centre?.body || lead.value)
 const listedDoctors = computed(() => props.doctors.slice(0, 4))
 const relatedCentres = computed(() =>
@@ -353,7 +353,7 @@ function scrollTo(id) {
           <section v-if="relatedCentres.length" class="mx-auto w-full max-w-[1216px] px-4 py-20 sm:px-8">
             <p class="text-xs font-semibold uppercase leading-4 tracking-[4.80px] text-red-600">Patient-first discovery</p>
             <h2 class="mt-3 text-4xl font-semibold leading-10 text-neutral-950 lg:text-5xl lg:leading-[48px]">
-              Looking for Specialized Care?
+              Other Centers of Excellence
             </h2>
             <p class="mt-3 text-lg leading-7 text-neutral-500">Start with what you need help with.</p>
 
