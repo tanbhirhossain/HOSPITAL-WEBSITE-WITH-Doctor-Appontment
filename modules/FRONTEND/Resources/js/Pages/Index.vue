@@ -12,13 +12,6 @@ import SectionHeading from '../Components/SectionHeading.vue'
 import TestimonialCard from '../Components/TestimonialCard.vue'
 import { useCarousel, useRotation } from '../Composables/useCarousel'
 import FrontendLayout from '../Layouts/FrontendLayout.vue'
-
-/**
- * The homepage. Every block is driven by props assembled by
- * HomePageService — headings live in `page_sections`, lists live in this
- * module's tables. Nothing here is hard-coded, and every list renders an
- * empty state when it has no rows yet.
- */
 const props = defineProps({
   sections: { type: Object, default: () => ({}) },
   heroSlides: { type: Array, default: () => [] },
@@ -26,6 +19,7 @@ const props = defineProps({
   departments: { type: Array, default: () => [] },
   centres: { type: Array, default: () => [] },
   packages: { type: Array, default: () => [] },
+
   news: { type: Array, default: () => [] },
   blogs: { type: Array, default: () => [] },
   partners: { type: Array, default: () => [] },
@@ -34,6 +28,24 @@ const props = defineProps({
   mapEmbedUrl: { type: String, default: null },
   hotline: { type: String, default: '10699' },
 })
+/*
+ * Weekly / Monthly / Yearly switch - restored at the client's request.
+ * The same four packages are re-priced per period instead of showing a
+ * single figure, which is how the site looked before the content pass.
+ */
+const period = ref('monthly')
+const periods = [
+  { key: 'monthly', label: 'Monthly' },
+  { key: 'weekly', label: 'Weekly' },
+  { key: 'yearly', label: 'Yearly' },
+]
+const periodPrices = computed(() =>
+  props.packages.map((item) => ({
+    ...item,
+    activePrice: item.prices?.[period.value] ?? null,
+  })),
+)
+
 
 const { handleClick } = useCarousel()
 
@@ -372,8 +384,19 @@ function scrollDepartments(direction) {
           <div class="text-center">
             <SectionHeading :section="sections.packages" />
 
-            <!-- Doc 7.1: the Weekly / Monthly / Yearly switch is removed —
-                 a check-up is priced once. -->
+            <div class="package-period" role="group" aria-label="Billing period">
+              <button
+                v-for="option in periods"
+                :key="option.key"
+                type="button"
+                class="package-period__btn"
+                :class="{ 'is-active': period === option.key }"
+                :aria-pressed="period === option.key"
+                @click="period = option.key"
+              >
+                {{ option.label }}
+              </button>
+            </div>
           </div>
 
           <div v-if="packages.length" class="relative mt-7 lg:mt-[28px]">
@@ -388,8 +411,8 @@ function scrollDepartments(direction) {
 
             <div id="package-carousel" class="hide-scrollbar carousel-track flex snap-x gap-5 overflow-x-auto pb-3 sm:gap-8 lg:gap-10 lg:pb-0">
               <PackageCard
-                v-for="item in packages"
-                :key="item.id"
+                v-for="item in periodPrices"
+                :key="item.id + '-' + period"
                 :package="item"
               />
             </div>

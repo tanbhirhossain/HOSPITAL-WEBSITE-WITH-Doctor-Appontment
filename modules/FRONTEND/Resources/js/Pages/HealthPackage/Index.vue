@@ -1,11 +1,26 @@
 <script setup>
+import { computed, ref } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import PackageCard from '../../Components/PackageCard.vue'
 import UiIcon from '../../Components/UiIcon.vue'
 import FrontendLayout from '../../Layouts/FrontendLayout.vue'
-defineProps({
+const props = defineProps({
   packages: { type: Array, default: () => [] },
 })
+
+/* Weekly / Monthly / Yearly switch, as the page had before the content pass. */
+const period = ref('monthly')
+const periods = [
+  { key: 'monthly', label: 'Monthly' },
+  { key: 'weekly', label: 'Weekly' },
+  { key: 'yearly', label: 'Yearly' },
+]
+const periodPrices = computed(() =>
+  props.packages.map((item) => ({
+    ...item,
+    activePrice: item.prices?.[period.value] ?? null,
+  })),
+)
 
 </script>
 
@@ -32,8 +47,24 @@ defineProps({
         <p class="mt-6 max-w-[760px] text-sm leading-6 text-neutral-600">
           How it works: choose a package · book or call 10699 · come fasting (8–12 hours) in the morning · tests in one visit · a doctor reviews your reports.
         </p>
+        <div v-if="packages.length" class="mt-6 flex justify-center">
+          <div class="package-period" role="group" aria-label="Billing period">
+            <button
+              v-for="option in periods"
+              :key="option.key"
+              type="button"
+              class="package-period__btn"
+              :class="{ 'is-active': period === option.key }"
+              :aria-pressed="period === option.key"
+              @click="period = option.key"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
+
         <div v-if="packages.length" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <PackageCard v-for="item in packages" :key="item.id" :package="item"  />
+          <PackageCard v-for="item in periodPrices" :key="item.id + '-' + period" :package="item"  />
         </div>
         <p v-else class="mt-10 text-sm text-neutral-500">Packages will appear here once they are published.</p>
 

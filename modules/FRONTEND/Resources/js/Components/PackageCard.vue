@@ -12,9 +12,13 @@ const props = defineProps({
 // One price per package now: the doc removed the weekly / monthly / yearly
 // switch, and prices are pending confirmation, so an empty price falls back
 // to a plain note instead of a made-up figure.
-const price = computed(() =>
-  props.package.prices?.monthly || props.package.prices?.yearly || props.package.prices?.weekly || null,
-)
+const price = computed(() => {
+  if (props.package.activePrice !== undefined && props.package.activePrice !== null) {
+    return props.package.activePrice
+  }
+
+  return props.package.prices?.monthly || props.package.prices?.yearly || props.package.prices?.weekly || null
+})
 
 function formatPrice(value) {
   if (value === null || value === undefined || value === '') return null
