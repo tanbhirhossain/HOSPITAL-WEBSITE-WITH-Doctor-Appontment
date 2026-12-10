@@ -15,10 +15,21 @@ $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $public = __DIR__.'/public';
 $file = realpath($public.$path);
 
+// public/storage is a symlink to storage/app/public. realpath() resolves the
+// symlink, so the resolved file no longer sits under public/ and a plain
+// prefix check rejected every media-library upload, handing /storage/... to
+// Laravel (which answered with an HTML error page instead of the image).
+// Accept anything that resolves inside public/ or inside that symlink target.
+$publicReal = realpath($public);
+$storageReal = realpath($public.'/storage');
+
 if (
     $path !== '/'
     && $file !== false
-    && str_starts_with($file, realpath($public))
+    && (
+        str_starts_with($file, $publicReal)
+        || ($storageReal !== false && str_starts_with($file, $storageReal))
+    )
     && is_file($file)
 ) {
     $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));

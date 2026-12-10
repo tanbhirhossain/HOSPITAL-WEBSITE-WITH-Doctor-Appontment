@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Modules\CORE\Models\SeoMetaData;
 use Modules\CORE\Support\MediaCollection;
 use Modules\CORE\Support\RegistersImageConversions;
+use Modules\FRONTEND\Support\AssetUrl;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -137,10 +138,10 @@ class CareUnit extends Model implements HasMedia
     {
         return Attribute::get(function (): ?string {
             if ($this->hasMedia(MediaCollection::FEATURED)) {
-                return $this->getFirstMediaUrl(MediaCollection::FEATURED);
+                return AssetUrl::relative($this->getFirstMediaUrl(MediaCollection::FEATURED));
             }
 
-            return $this->card_image;
+            return AssetUrl::relative($this->card_image);
         });
     }
 
@@ -148,10 +149,10 @@ class CareUnit extends Model implements HasMedia
     {
         return Attribute::get(function (): ?string {
             if ($this->hasMedia(MediaCollection::HERO)) {
-                return $this->getFirstMediaUrl(MediaCollection::HERO);
+                return AssetUrl::relative($this->getFirstMediaUrl(MediaCollection::HERO));
             }
 
-            return $this->hero_image ?: $this->card_image;
+            return AssetUrl::relative($this->hero_image ?: $this->card_image);
         });
     }
 
@@ -159,10 +160,10 @@ class CareUnit extends Model implements HasMedia
     {
         return Attribute::get(function (): ?string {
             if ($this->hasMedia(MediaCollection::BANNER)) {
-                return $this->getFirstMediaUrl(MediaCollection::BANNER);
+                return AssetUrl::relative($this->getFirstMediaUrl(MediaCollection::BANNER));
             }
 
-            return $this->overview_banner_image;
+            return AssetUrl::relative($this->overview_banner_image);
         });
     }
 
@@ -170,10 +171,10 @@ class CareUnit extends Model implements HasMedia
     {
         return Attribute::get(function (): ?string {
             if ($this->hasMedia(MediaCollection::ASSISTANCE)) {
-                return $this->getFirstMediaUrl(MediaCollection::ASSISTANCE);
+                return AssetUrl::relative($this->getFirstMediaUrl(MediaCollection::ASSISTANCE));
             }
 
-            return $this->assistance_image;
+            return AssetUrl::relative($this->assistance_image);
         });
     }
 
@@ -186,7 +187,7 @@ class CareUnit extends Model implements HasMedia
 
         if ($media->isNotEmpty()) {
             return $media->values()->map(fn (Media $item, int $index): array => [
-                'image' => $item->getUrl(),
+                'image' => AssetUrl::relative($item->getUrl()),
                 'label' => $item->getCustomProperty('alt') ?: $item->name,
                 'featured' => $index === 0,
             ])->all();
@@ -200,7 +201,7 @@ class CareUnit extends Model implements HasMedia
             }
 
             return [
-                'image' => (string) $row['image'],
+                'image' => (string) AssetUrl::relative((string) $row['image']),
                 'label' => $row['alt'] ?? $row['label'] ?? null,
                 'featured' => (bool) ($row['featured'] ?? false),
             ];
