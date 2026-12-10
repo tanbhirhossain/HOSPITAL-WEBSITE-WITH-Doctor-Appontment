@@ -127,8 +127,12 @@ Route::middleware(['web'])->group(function (): void {
     Route::get('/critical-care/{slug}', [CriticalCareController::class, 'show'])
         ->where('slug', '[a-z0-9-]+')
         ->name('critical-care.show');
+    // Short aliases so every care unit is reachable at the same depth.
     Route::permanentRedirect('/icu', '/critical-care/icu');
+    Route::permanentRedirect('/ccu', '/critical-care/ccu');
+    Route::permanentRedirect('/hdu', '/critical-care/hdu');
     Route::permanentRedirect('/nicu', '/critical-care/nicu');
+    Route::permanentRedirect('/surgial-hdu', '/critical-care/surgial-hdu');
     Route::permanentRedirect('/critical-care/nsu', '/critical-care/nicu');
 });
 
