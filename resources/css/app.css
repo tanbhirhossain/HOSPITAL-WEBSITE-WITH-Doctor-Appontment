@@ -1003,3 +1003,20 @@ html.amz-motion .amz-shine::after {
 .brand-arrow {
     transition: box-shadow 0.22s ease, transform 0.22s ease, color 0.22s ease;
 }
+
+/*
+ * Corporate client logos.
+ *
+ * `styels.css` caps `.partner-card img` at 138x58px, which suits the wide
+ * wordmark strips it was written for. The real institutional logos are
+ * square, so that cap shrank each one to 58x58 inside a 210px card. Give
+ * them a taller box instead; the card already centres and the hover zoom
+ * still applies.
+ */
+.partner-card img {
+    max-width: 116px;
+    max-height: 104px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
