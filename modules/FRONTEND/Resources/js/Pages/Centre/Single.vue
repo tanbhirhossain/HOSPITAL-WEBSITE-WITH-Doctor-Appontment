@@ -229,7 +229,7 @@ function scrollTo(id) {
                   v-if="centre.image"
                   :src="centre.image"
                   :alt="centre.title"
-                  class="h-full w-full object-cover"
+                  class="h-full w-full object-cover object-right"
                 />
                 <div v-else class="flex h-full items-center justify-center">
                   <span class="grid size-28 place-items-center rounded-full bg-white/70 outline outline-8 outline-white/80">

@@ -93,6 +93,11 @@ const values = computed(() => valuesBlock.value.items.length ? valuesBlock.value
 const reasonsList = computed(() => why.value.items.length ? why.value.items : reasons)
 const facilityList = computed(() => facilitiesBlock.value.items.length ? facilitiesBlock.value.items : facilities)
 const standards = computed(() => trust.value.items.length ? trust.value.items : fallbackStandards)
+// ISO certificates: standard, number, scope and a scan of each certificate.
+// Written to the trust payload by the content migration.
+const isoCerts = computed(() => trust.value.payload?.iso || [])
+const isoBody = computed(() => trust.value.payload?.iso_body || '')
+const isoValid = computed(() => trust.value.payload?.iso_valid || '')
 const chairmanMore = computed(() => chairman.value.items?.[0]?.body || '')
 const mdParagraphs = computed(() => (md.value.items || []).map((item) => item.body).filter(Boolean))
 </script>
@@ -332,6 +337,33 @@ const mdParagraphs = computed(() => (md.value.items || []).map((item) => item.bo
                   <p class="mt-1 text-base leading-6 text-neutral-500">{{ item.body }}</p>
                 </div>
               </article>
+            </div>
+            <div v-if="isoCerts.length" class="mt-8 rounded-3xl bg-white p-6 shadow-[0px_10px_30px_0px_rgba(15,23,42,0.04)] outline outline-1 outline-offset-[-1px] outline-neutral-200 sm:p-8">
+              <h3 class="text-xl font-semibold leading-7 text-neutral-950">Our ISO Certificates</h3>
+              <p v-if="isoBody" class="mt-2 max-w-[820px] text-base leading-6 text-neutral-500">{{ isoBody }}</p>
+
+              <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                <a
+                  v-for="cert in isoCerts"
+                  :key="cert.standard"
+                  :href="cert.image"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group overflow-hidden rounded-2xl outline outline-1 outline-offset-[-1px] outline-neutral-200"
+                >
+                  <img :src="cert.image" :alt="`${cert.standard} certificate`" loading="lazy" class="w-full bg-white object-contain" />
+                  <div class="p-4">
+                    <p class="text-base font-semibold leading-6 text-neutral-950">{{ cert.standard }}</p>
+                    <p class="mt-1 text-sm leading-5 text-neutral-500">Certificate No: {{ cert.certificate_no }}</p>
+                    <p class="mt-1 text-sm leading-5 text-neutral-500">{{ cert.scope }}</p>
+                  </div>
+                </a>
+              </div>
+
+              <p v-if="isoValid" class="mt-4 flex items-center gap-2 text-sm leading-5 text-neutral-500">
+                <UiIcon name="check-circle" class="size-4 shrink-0 text-red-600" />
+                {{ isoValid }}. Tap a certificate to view it in full.
+              </p>
             </div>
           </div>
         </section>
