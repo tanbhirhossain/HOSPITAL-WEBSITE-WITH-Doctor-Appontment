@@ -117,41 +117,52 @@ class PageContentSeeder extends Seeder
 
     public const PACKAGE_SUMMARY = 'General Physician Consultation, CBC, Blood Sugar, Urine R/E, And ECG.';
 
+    /**
+     * Corporate clients, taken from the live site's corporate-partners
+     * uploads. The template shipped five invented brands here (Astro,
+     * Adobe, Apple Pay, Apptentive).
+     */
     public const PARTNERS = [
-        ['name' => 'Astro', 'logo' => '/assets/icons/partner-astro.svg', 'sort_order' => 1],
-        ['name' => 'Adobe', 'logo' => '/assets/icons/partner-adobe.svg', 'sort_order' => 2],
-        ['name' => 'Apple Pay', 'logo' => '/assets/icons/partner-apple-pay.svg', 'sort_order' => 3],
-        ['name' => 'Apptentive', 'logo' => '/assets/icons/partner-apptentive.svg', 'sort_order' => 4],
-        ['name' => 'Astro', 'logo' => '/assets/icons/partner-astro-2.svg', 'sort_order' => 5],
+        ['name' => 'Huawei', 'logo' => '/assets/images/partners/huawei.webp', 'url' => 'https://www.huawei.com/', 'sort_order' => 1],
+        ['name' => 'First Security Islami Bank', 'logo' => '/assets/images/partners/first-security-bank.webp', 'url' => 'https://www.fsibplc.com/', 'sort_order' => 2],
+        ['name' => 'Ekushey Television', 'logo' => '/assets/images/partners/ekushey-tv.webp', 'url' => 'https://www.ekushey.tv/', 'sort_order' => 3],
+        ['name' => 'BRAC University', 'logo' => '/assets/images/partners/brac-university.webp', 'url' => 'https://www.bracu.ac.bd/', 'sort_order' => 4],
+        ['name' => 'AB Bank PLC.', 'logo' => '/assets/images/partners/ab-bank.webp', 'url' => 'https://www.abbank.com.bd/', 'sort_order' => 5],
+        ['name' => 'Icon', 'logo' => '/assets/images/partners/icon.webp', 'sort_order' => 6],
     ];
 
+    /**
+     * Real reviews published on amzhospitalbd.com/patient-stories, with the
+     * avatar the live site pairs with each reviewer. The template's four
+     * invented patients are gone.
+     */
     public const TESTIMONIALS = [
         [
-            'patient_name' => 'Anika Rahman',
-            'role' => 'Cardiac patient, Dhaka',
-            'quote' => "They didn't just look at my scans. They looked at me. In a moment of absolute fear, I found a strange and profound calm in their hands.",
-            'photo' => '/assets/images/patient-anika.jpg',
+            'patient_name' => 'Md. Firozur Rahman',
+            'role' => 'Satisfied patient',
+            'quote' => "AMZ Hospital, a newly established healthcare facility located in the Badda area, offers round-the-clock emergency services within a modern multi-story building. The hospital boasts a team of experienced specialist doctors available for consultations and provides a comprehensive range of diagnostic services. Committed to delivering superior medical care, AMZ Hospital has implemented a robust security system to ensure the safety and well-being of its patients. It's now time to assess the quality of their services.",
+            'photo' => '/assets/images/patients/md-firozur-rahman.png',
             'sort_order' => 1,
         ],
         [
-            'patient_name' => 'David Thompson',
-            'role' => 'International patient, UK',
-            'quote' => 'Flying in from London, I expected bureaucracy. I found a concierge who handled everything, and a surgeon who drew me a picture of hope.',
-            'photo' => '/assets/images/patient-david.jpg',
+            'patient_name' => 'Hashib Islam',
+            'role' => 'Satisfied patient',
+            'quote' => "One of my most visited hospitals because of Dr. Ahmedul Kabir, one of my preferred medicine docs. Staff are polite and respectful. Tests costs abit but usually gives good discounts. Their emergency room is very good, ER staff are very professional and responsive. Have not been in their IPD, so can't say about it but overall their OPD is good. Also their hospital pharmacy is always open and saved me many many times.",
+            'photo' => '/assets/images/patients/hashib-islam.png',
             'sort_order' => 2,
         ],
         [
-            'patient_name' => 'Fatima Begum',
-            'role' => 'Neurology patient, Chittagong',
-            'quote' => 'The silence of the ICU was the loudest kindness I have ever known. The nurse held my hand before the machine even beeped.',
-            'photo' => '/assets/images/patient-anika.jpg',
+            'patient_name' => 'Abu Sufian',
+            'role' => 'Satisfied patient',
+            'quote' => 'One of the best Hospital in the city with great doctors and nurses located at Badda',
+            'photo' => '/assets/images/patients/abu-sufian.png',
             'sort_order' => 3,
         ],
         [
-            'patient_name' => 'Karim Hossain',
-            'role' => 'Father of a patient, Sylhet',
-            'quote' => "My daughter walked again. The orthopedics team didn't just fix a bone. They rebuilt a young dancer's dream with titanium and tenderness.",
-            'photo' => '/assets/images/patient-david.jpg',
+            'patient_name' => 'Arif Sobhan',
+            'role' => 'Satisfied patient',
+            'quote' => 'Information from hospital Web page sounds good. All the best towards an optimal healthcare services for the clients of this new hospital!',
+            'photo' => '/assets/images/patients/arif-sobhan.png',
             'sort_order' => 4,
         ],
     ];
