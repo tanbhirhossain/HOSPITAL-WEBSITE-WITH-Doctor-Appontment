@@ -381,6 +381,9 @@ html.inertia-nav {
     min-height: 189px;
     max-height: 189px;
     object-fit: cover;
+    /* Source banners are 1800x410 panoramas with the subject on the right and
+       empty space on the left, so anchor the crop to the right edge. */
+    object-position: 100% 50%;
 }
 
 #centres .centre-card-content {
@@ -444,6 +447,7 @@ html.inertia-nav {
         flex-basis: 136px;
         width: 136px;
         min-height: 145px;
+        object-position: 100% 50%;
     }
 
     #centres .centre-card-content {
