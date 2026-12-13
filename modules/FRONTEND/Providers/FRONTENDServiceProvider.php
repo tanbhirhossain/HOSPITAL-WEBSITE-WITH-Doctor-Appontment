@@ -52,6 +52,10 @@ class FRONTENDServiceProvider extends ServiceProvider
             $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         }
 
+        // Home sample collection has its own route file: a public form plus
+        // the hospital-side review screen.
+        $this->loadRoutesFrom(__DIR__.'/../Routes/home-collection.php');
+
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
 
         Inertia::share('locale', fn (): string => app()->getLocale());

@@ -50,6 +50,10 @@ class HandleInertiaRequests extends Middleware
                 'error' => $request->session()->get('error'),
                 'warning' => $request->session()->get('warning'),
                 'info' => $request->session()->get('info'),
+                // Home sample collection: the reference the patient must keep.
+                // Whitelisted explicitly - this middleware does not forward
+                // arbitrary flash keys.
+                'home_collection_request' => $request->session()->get('home_collection_request'),
             ],
             'ziggy' => fn () => [
                 ...(new Ziggy)->toArray(),

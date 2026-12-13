@@ -65,6 +65,10 @@ class AccessControlSeeder extends Seeder
         ],
         // Money taken at the desk for a doctor's visiting / reporting fee.
         'fee' => ['view', 'collect', 'void'],
+        // Home sample collection requests move through a lifecycle like an
+        // appointment, so confirming, completing and rejecting are their own
+        // authorities rather than one blanket `update`.
+        'home-collection' => ['view', 'update', 'confirm', 'complete', 'reject'],
         // Media uses upload/delete rather than the usual create/update: an
         // uploaded file is never edited in place.
         'media' => ['upload', 'delete'],
@@ -82,7 +86,7 @@ class AccessControlSeeder extends Seeder
             'dashboard.view',
             'department.*', 'doctor.*', 'schedule.*', 'doctor-leave.*', 'symptom.*', 'page-section.*',
             'centre.*', 'article.*', 'health-package.*', 'partner.*', 'stat.*', 'testimonial.*', 'menu.*', 'critical-care.*', 'emergency.*',
-            'appointment.*', 'fee.*',
+            'appointment.*', 'fee.*', 'home-collection.*',
             'media.*', 'seo.*', 'audit.view', 'user.view', 'user.update', 'role.view',
         ],
 
@@ -106,6 +110,8 @@ class AccessControlSeeder extends Seeder
             'appointment.confirm', 'appointment.reject', 'appointment.cancel',
             'appointment.complete', 'appointment.report',
             'fee.view', 'fee.collect', 'fee.void',
+            'home-collection.view', 'home-collection.update',
+            'home-collection.confirm', 'home-collection.complete', 'home-collection.reject',
             'page-section.*', 'seo.*', 'media.upload', 'media.delete',
             'setting.view', 'setting.create', 'setting.update',
         ],
@@ -113,7 +119,7 @@ class AccessControlSeeder extends Seeder
         'viewer' => [
             'dashboard.view',
             'department.view', 'doctor.view', 'schedule.view', 'doctor-leave.view',
-            'appointment.view', 'appointment.report', 'fee.view', 'centre.view', 'article.view', 'health-package.view', 'partner.view', 'stat.view', 'testimonial.view', 'menu.view', 'critical-care.view', 'emergency.view',
+            'appointment.view', 'appointment.report', 'fee.view', 'home-collection.view', 'centre.view', 'article.view', 'health-package.view', 'partner.view', 'stat.view', 'testimonial.view', 'menu.view', 'critical-care.view', 'emergency.view',
             'symptom.view', 'page-section.view', 'seo.view', 'audit.view', 'setting.view',
         ],
     ];

@@ -6,6 +6,7 @@ import {
     CalendarDays,
     FileText,
     Globe,
+    Home,
     ImagePlus,
     Phone,
     Settings,
@@ -117,6 +118,12 @@ export const adminNav: NavGroup[] = [
                 href: '/admin/appointments',
                 icon: CalendarCheck,
                 permission: 'appointment.view',
+            },
+            {
+                title: 'Home collections',
+                href: '/admin/home-collections',
+                icon: Home,
+                permission: 'home-collection.view',
             },
             {
                 title: 'Doctor reports',

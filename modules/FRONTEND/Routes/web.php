@@ -94,8 +94,9 @@ Route::middleware(['web'])->group(function (): void {
     // `route('about')` call failed. They now have distinct paths.
     Route::get('/emergency', [PageController::class, 'emergency'])->name('emergency');
     Route::get('/about', [PageController::class, 'about'])->name('about');
-    Route::get('/blood/home-collections', [PageController::class, 'homeCollection'])
-        ->name('home-collection');
+    // /blood/home-collections is served by HomeCollectionController through
+    // Routes/home-collection.php, which also stores the request. The old
+    // PageController action here would shadow it, so it is removed.
     /* ------------------- §8 footer-linked content pages ---------------- */
     // These were specified in §8 of the content document but had no route,
     // so every footer link in this group was dead. Copy lives in
