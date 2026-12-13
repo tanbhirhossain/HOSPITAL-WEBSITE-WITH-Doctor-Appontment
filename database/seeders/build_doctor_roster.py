@@ -160,6 +160,12 @@ EXPERTISE_OVERRIDES = {
     '56': ['Vascular diseases', 'Varicose veins', 'Peripheral artery disease',
            'Aortic aneurysms', 'Diabetic foot', 'Deep vein thrombosis (DVT)',
            'Carotid artery disease'],
+    # One run-on sentence covering nine separate areas. Splitting on commas
+    # alone would leave a dangling clause, so the areas are named explicitly.
+    '27': ['Interventional pain medicine', 'Endoscopic spine surgery',
+           'Vertebroplasty', 'MSK ultrasound', 'Chronic back pain',
+           'Prolapsed lumbar intervertebral disc (PLID)', 'Sciatica',
+           'Neuropathic pain', 'Joint pain', 'Cancer-related pain'],
 }
 
 

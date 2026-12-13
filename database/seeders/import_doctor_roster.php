@@ -7,16 +7,21 @@
  * it to the doctors table. Run with --dry-run first; it prints the plan and
  * writes nothing.
  *
- * Idempotent: matching is by explicit database id in the payload, so a second
- * run updates the same rows instead of duplicating them.
+ * Idempotent. Doctors listed for update carry their database id; doctors listed
+ * for creation are matched by name and then by slug before anything is
+ * inserted, so a second run updates in place rather than duplicating. (The
+ * first version matched creates on payload id alone and triple-inserted every
+ * new consultant across repeated runs.)
  *
  * What it does NOT touch: profile photos, fees, schedules, ratings, gender
  * and anything else not present in the source file.
  */
 
-require __DIR__.'/vendor/autoload.php';
+$root = dirname(__DIR__, 2);
 
-$app = require_once __DIR__.'/bootstrap/app.php';
+require $root.'/vendor/autoload.php';
+
+$app = require_once $root.'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 use Illuminate\Support\Facades\DB;
@@ -24,7 +29,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 $dry = in_array('--dry-run', $argv, true);
-$payload = json_decode(file_get_contents(__DIR__.'/doctor_data.json'), true);
+$payload = json_decode(file_get_contents($root.'/doctor_data.json'), true);
 
 if (! is_array($payload)) {
     fwrite(STDERR, "doctor_data.json missing or unreadable\n");
@@ -95,10 +100,13 @@ $expertiseRows = function (array $row): array {
     // duplicate that logic and risk the two disagreeing.
     $list = $row['expertise_list'] ?? [];
 
-    return array_slice(array_values(array_filter(array_map(
+    // No cap. An earlier version sliced at 40, which silently dropped the
+    // last eight areas of the doctor with the longest list - a truncation
+    // the page could not show, because it looked like a short list.
+    return array_values(array_filter(array_map(
         fn ($t) => trim((string) $t),
         is_array($list) ? $list : [],
-    ))), 0, 40);
+    ), fn ($t) => $t !== ''));
 };
 
 // ---------------------------------------------------------------- updates ---
