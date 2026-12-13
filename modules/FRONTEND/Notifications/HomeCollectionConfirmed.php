@@ -22,7 +22,7 @@ class HomeCollectionConfirmed extends Notification
         private readonly HomeCollection $request,
     ) {}
 
-    /** Mail only — SMS goes through SmsService, see the note below. */
+    /** Mail only - the SMS leg is a queued listener, see HomeCollectionServiceProvider. */
     public function via(object $notifiable): array
     {
         return ['mail'];

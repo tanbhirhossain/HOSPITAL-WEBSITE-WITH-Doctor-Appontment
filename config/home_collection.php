@@ -35,9 +35,21 @@ return [
      * Swap in a real driver (sslwireless, bulksms, twilio) here.
      */
     'sms' => [
+        // 'log' writes to the log and reports nothing delivered. 'http'
+        // posts to one of the endpoints below.
         'gateway' => env('SMS_GATEWAY', 'log'),
         'api_key' => env('SMS_API_KEY'),
         'sender_id' => env('SMS_SENDER_ID', 'AMZHospital'),
+
+        /*
+         * Provider endpoints. All three Bangladeshi providers take the same
+         * form POST, so adding one is a config line, not a code change.
+         */
+        'endpoints' => [
+            'http' => env('SMS_ENDPOINT'),
+            'sslwireless' => env('SMS_ENDPOINT_SSLWIRELESS'),
+            'bulksmsbd' => env('SMS_ENDPOINT_BULKSMSBD'),
+        ],
     ],
 
     // How far ahead a patient may book. Same day is allowed.

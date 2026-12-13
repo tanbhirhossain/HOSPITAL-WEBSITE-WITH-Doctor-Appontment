@@ -24,7 +24,7 @@ class NewHomeCollectionRequest extends Notification
 
     /**
      * Mail only. SMS is not a framework channel and is sent explicitly by
-     * HomeCollectionService through SmsService, so it can report honestly
+     * HomeCollectionNotifier behind the SmsGateway contract, so it can report honestly
      * whether a gateway accepted the message.
      *
      * @return array<int, string>

@@ -6,6 +6,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Modules\FRONTEND\Exceptions\HomeCollectionException;
 use Modules\FRONTEND\Models\HomeCollection;
 use Modules\FRONTEND\Requests\StoreHomeCollectionRequest;
 use Modules\FRONTEND\Services\HomeCollectionService;
@@ -21,6 +22,7 @@ class HomeCollectionController extends \App\Http\Controllers\Controller
 {
     public function __construct(
         private readonly HomeCollectionService $service,
+        private readonly HomeCollectionPresenter $presenter,
     ) {}
 
     public function index(): Response
@@ -83,12 +85,11 @@ class HomeCollectionController extends \App\Http\Controllers\Controller
         ];
 
         $paginator = $this->service->paginate($filters, (int) $request->integer('per_page', 20) ?: 20);
-        $presenter = new HomeCollectionPresenter();
 
         return Inertia::render('FRONTEND::HomeCollection/Admin', [
             'requests' => [
                 ...$paginator->toArray(),
-                'data' => collect($paginator->items())->map(fn (HomeCollection $r): array => $presenter->row($r))->all(),
+                'data' => collect($paginator->items())->map(fn (HomeCollection $r): array => $this->presenter->row($r))->all(),
             ],
             'counts' => $this->service->counts(),
             'filters' => $filters,
@@ -101,24 +102,17 @@ class HomeCollectionController extends \App\Http\Controllers\Controller
 
     public function confirm(HomeCollection $homeCollection): RedirectResponse
     {
-        try {
-            $this->service->confirm($homeCollection, auth()->id());
-        } catch (\RuntimeException $e) {
-            return back()->with('error', $e->getMessage());
-        }
-
-        return back()->with('success', "Confirmed {$homeCollection->reference()}. The patient has been notified.");
+        return $this->apply($homeCollection, 'confirm', "Confirmed {$homeCollection->reference()}.");
     }
 
     public function complete(HomeCollection $homeCollection): RedirectResponse
     {
-        try {
-            $this->service->complete($homeCollection, auth()->id());
-        } catch (\RuntimeException $e) {
-            return back()->with('error', $e->getMessage());
-        }
+        return $this->apply($homeCollection, 'complete', "Marked {$homeCollection->reference()} as completed.");
+    }
 
-        return back()->with('success', "Marked {$homeCollection->reference()} as completed.");
+    public function cancel(HomeCollection $homeCollection): RedirectResponse
+    {
+        return $this->apply($homeCollection, 'cancel', "Cancelled {$homeCollection->reference()}.");
     }
 
     public function reject(Request $request, HomeCollection $homeCollection): RedirectResponse
@@ -129,36 +123,36 @@ class HomeCollectionController extends \App\Http\Controllers\Controller
             'reason.required' => 'Tell the patient why the visit cannot happen.',
         ]);
 
-        try {
-            $this->service->reject($homeCollection, $validated['reason'], auth()->id());
-        } catch (\RuntimeException $e) {
-            return back()->with('error', $e->getMessage());
-        }
-
-        return back()->with('success', "Rejected {$homeCollection->reference()}.");
+        return $this->apply(
+            $homeCollection,
+            'reject',
+            "Rejected {$homeCollection->reference()}.",
+            ['reason' => $validated['reason']],
+        );
     }
 
-    public function cancel(HomeCollection $homeCollection): RedirectResponse
+    /**
+     * Run a named transition and report either outcome the same way, so a
+     * guard failure reads as a message rather than a 500.
+     *
+     * @param  array<string, mixed>  $context
+     */
+    private function apply(HomeCollection $request, string $transition, string $message, array $context = []): RedirectResponse
     {
         try {
-            $this->service->cancel($homeCollection, auth()->id());
-        } catch (\RuntimeException $e) {
+            $this->service->transition($request, $transition, $context, auth()->id());
+        } catch (HomeCollectionException $e) {
             return back()->with('error', $e->getMessage());
         }
 
-        return back()->with('success', "Cancelled {$homeCollection->reference()}.");
+        return back()->with('success', $message);
     }
 
     /** Re-send the hospital alert, for when the first one bounced. */
     public function renotify(HomeCollection $homeCollection): RedirectResponse
     {
-        $sent = $this->service->announce($homeCollection);
+        $this->service->announce($homeCollection);
 
-        return back()->with(
-            $sent ? 'success' : 'error',
-            $sent
-                ? 'Notification re-sent to the front desk.'
-                : 'Nothing could be delivered — check the mail settings.',
-        );
+        return back()->with('success', 'Alert re-sent to the front desk. Check the log if nothing arrives.');
     }
 }
