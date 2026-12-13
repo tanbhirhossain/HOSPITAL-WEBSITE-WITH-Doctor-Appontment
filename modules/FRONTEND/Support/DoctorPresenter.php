@@ -29,6 +29,10 @@ class DoctorPresenter
             'slug' => $doctor->slug,
             'url' => route('doctor-profile', ['slug' => $doctor->slug], false),
             'designation' => $doctor->designation,
+            // BMDC registration: how a patient checks the consultant is
+            // actually registered. Shown on the profile, null when the
+            // consultant has not supplied one.
+            'bmdc' => $doctor->bmdc_reg_no ?: null,
             'degree' => $doctor->qualification,
             'gender' => $doctor->gender,
             'specialty' => $doctor->specialty,

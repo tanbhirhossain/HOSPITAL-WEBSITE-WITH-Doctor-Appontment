@@ -31,6 +31,7 @@ class Doctor extends Model implements HasMedia
         'name',
         'slug',
         'designation',
+        'bmdc_reg_no',
         'gender',
         'specialty',
         'qualification',

@@ -448,6 +448,7 @@ function confirmAppointment() {
                   <div
                     v-for="row in [
                       { label: 'Specialty', value: doctor.specialty || '', icon: 'stethoscope' },
+                      { label: 'BMDC Reg. No', value: doctor.bmdc || '', icon: 'shield-check' },
                       { label: 'Consultation', value: 'In-person', icon: 'users' },
                       { label: 'Location', value: doctor.location || doctor.hospital || '', icon: 'map-pin' },
                       { label: 'Next available', value: nextAvailable, icon: 'clock' },

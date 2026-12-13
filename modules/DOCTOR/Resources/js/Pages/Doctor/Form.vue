@@ -58,6 +58,7 @@ interface DoctorPayload {
     name: string;
     slug: string;
     designation: string;
+    bmdc_reg_no: string | null;
     gender: string;
     specialty: string;
     qualification: string;
@@ -169,6 +170,7 @@ const form = useForm({
     name: props.doctor?.name ?? '',
     slug: props.doctor?.slug ?? '',
     designation: props.doctor?.designation ?? '',
+    bmdc_reg_no: props.doctor?.bmdc_reg_no ?? '',
     gender: props.doctor?.gender ?? '',
     specialty: props.doctor?.specialty ?? '',
     qualification: props.doctor?.qualification ?? '',
@@ -369,6 +371,12 @@ const activeScheduleCount = computed(() => form.schedules.filter((row) => row.is
                         <FormField label="Designation" :error="form.errors.designation">
                             <template #default="{ id, describedBy, invalid }">
                                 <Input :id="id" v-model="form.designation" :invalid="invalid" :aria-describedby="describedBy" placeholder="Senior Consultant" />
+                            </template>
+                        </FormField>
+
+                        <FormField label="BMDC Reg. No" :error="form.errors.bmdc_reg_no" hint="Bangladesh Medical &amp; Dental Council registration number. Shown on the public profile so patients can verify the consultant.">
+                            <template #default="{ id, describedBy, invalid }">
+                                <Input :id="id" v-model="form.bmdc_reg_no" :invalid="invalid" :aria-describedby="describedBy" placeholder="A 24182" />
                             </template>
                         </FormField>
 

@@ -42,6 +42,7 @@ class UpdateDoctorRequest extends FormRequest
                 Rule::unique('doctors', 'slug')->ignore(is_object($doctor) ? $doctor->id : $doctor),
             ],
             'designation' => ['nullable', 'string', 'max:150'],
+            'bmdc_reg_no' => ['nullable', 'string', 'max:40'],
             'gender' => ['nullable', 'string', 'in:female,male,other'],
             'specialty' => ['required', 'string', 'max:150'],
             'qualification' => ['nullable', 'string', 'max:255'],
