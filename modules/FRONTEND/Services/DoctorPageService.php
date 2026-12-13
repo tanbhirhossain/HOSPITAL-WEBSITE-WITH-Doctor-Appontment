@@ -31,7 +31,7 @@ class DoctorPageService
             fn (Builder $q) => $this->applyFilters(
                 $q->with('department')->withCount(['expertises', 'schedules'])->active(),
                 $request,
-            )->orderByDesc('is_featured')->orderBy('name'),
+            )->orderedByDepartment(),
         );
 
         return [
@@ -72,7 +72,7 @@ class DoctorPageService
                 ->active()
                 ->where('department_id', $doctor->department_id)
                 ->whereKeyNot($doctor->id)
-                ->orderByDesc('is_featured')
+                ->ordered()
                 ->limit(3),
         );
 
@@ -94,11 +94,16 @@ class DoctorPageService
         $doctors = $this->query(Doctor::class, fn (Builder $q) => $q->with('department')->active());
 
         return [
+            // Department order, not alphabetical: the filter list should
+            // match the order departments appear in everywhere else.
             'departments' => $doctors
+                ->sortBy(fn (Doctor $d): array => [
+                    $d->department?->sort_order ?? PHP_INT_MAX,
+                    $d->department?->title ?? '',
+                ])
                 ->pluck('department.title')
                 ->filter()
                 ->unique()
-                ->sort()
                 ->values()
                 ->all(),
             'specialties' => $doctors

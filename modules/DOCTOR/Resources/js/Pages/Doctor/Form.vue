@@ -74,6 +74,7 @@ interface DoctorPayload {
     reviews_count: number;
     social_links: Record<string, string>;
     is_featured: boolean;
+    sort_order: number | null;
     is_active: boolean;
     expertises: ExpertiseRow[];
     schedules: ScheduleRow[];
@@ -183,6 +184,7 @@ const form = useForm({
     reviews_count: props.doctor?.reviews_count ?? 0,
     social_links: { ...(props.doctor?.social_links ?? {}) },
     is_featured: props.doctor?.is_featured ?? false,
+    sort_order: props.doctor?.sort_order ?? null,
     is_active: props.doctor?.is_active ?? true,
     expertises: (props.doctor?.expertises ?? []).map((row) => ({ ...emptyExpertise(), ...row })),
     schedules: (props.doctor?.schedules ?? []).map((row) => ({
@@ -495,6 +497,22 @@ const activeScheduleCount = computed(() => form.schedules.filter((row) => row.is
                             </div>
                             <Switch v-model="form.is_featured" />
                         </div>
+
+                        <FormField
+                            label="Position in department"
+                            hint="Lower numbers come first. Leave blank to list after the numbered doctors."
+                            :error="form.errors.sort_order"
+                            class="sm:col-span-2"
+                        >
+                            <Input
+                                id="doctor-sort-order"
+                                v-model="form.sort_order"
+                                type="number"
+                                min="0"
+                                max="9999"
+                                placeholder="e.g. 10"
+                            />
+                        </FormField>
                     </div>
                 </CollapsibleSection>
 

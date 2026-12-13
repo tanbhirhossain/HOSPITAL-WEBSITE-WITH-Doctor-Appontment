@@ -68,7 +68,7 @@ class NavMenuService
         return Doctor::query()
             ->active()
             ->with('department:id,title')
-            ->orderBy('name')
+            ->orderedByDepartment()
             ->get(['id', 'name', 'slug', 'specialty', 'profile_photo', 'department_id'])
             ->map(fn (Doctor $doctor): array => [
                 'id' => $doctor->id,

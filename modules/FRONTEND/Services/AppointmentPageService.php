@@ -60,7 +60,7 @@ class AppointmentPageService
                         fn ($qq) => $qq->where('gender', $gender),
                     )
                     ->active()
-                    ->orderBy('name'),
+                    ->ordered(),
             ),
         );
     }

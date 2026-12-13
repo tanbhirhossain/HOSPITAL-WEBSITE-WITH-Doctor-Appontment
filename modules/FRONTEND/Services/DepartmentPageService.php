@@ -77,8 +77,7 @@ class DepartmentPageService
                 ->withCount(['expertises', 'schedules'])
                 ->active()
                 ->where('department_id', $department->id)
-                ->orderByDesc('is_featured')
-                ->orderBy('name'),
+                ->ordered(),
         );
 
         return [

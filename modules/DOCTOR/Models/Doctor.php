@@ -47,6 +47,7 @@ class Doctor extends Model implements HasMedia
         'reviews_count',
         'social_links',
         'is_featured',
+        'sort_order',
         'is_active',
     ];
 
@@ -55,6 +56,7 @@ class Doctor extends Model implements HasMedia
         return [
             'social_links' => 'array',
             'experience_years' => 'integer',
+            'sort_order' => 'integer',
             'consultation_fee' => 'decimal:2',
             'visiting_fee' => 'decimal:2',
             'reporting_fee' => 'decimal:2',
@@ -202,6 +204,49 @@ class Doctor extends Model implements HasMedia
     public function scopeInDepartment(Builder $query, ?int $departmentId): Builder
     {
         return $departmentId ? $query->where('department_id', $departmentId) : $query;
+    }
+
+    /**
+     * The consultant order used on every public surface.
+     *
+     * Departments are shown in `departments.sort_order`; inside a department
+     * the doctors follow their own `sort_order`. `by_all` produces the flat
+     * "every doctor, department after department" list, and `within` is the
+     * same thing scoped to one department. NULLs sort last so a doctor added
+     * through the admin form never jumps ahead of a ranked one.
+     */
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query
+            ->orderByRaw('doctors.sort_order IS NULL')
+            ->orderBy('doctors.sort_order')
+            ->orderBy('doctors.name');
+    }
+
+    /**
+     * Flat list: department order first, then the doctor's order inside it.
+     *
+     * Kept as one scope so "whole list wise, then department wise" is defined
+     * once instead of being re-guessed at each call site.
+     */
+    public function scopeOrderedByDepartment(Builder $query): Builder
+    {
+        return $query
+            ->orderBy(
+                Department::query()
+                    ->select('sort_order')
+                    ->whereColumn('departments.id', 'doctors.department_id')
+                    ->limit(1),
+            )
+            ->orderBy(
+                Department::query()
+                    ->select('title')
+                    ->whereColumn('departments.id', 'doctors.department_id')
+                    ->limit(1),
+            )
+            ->orderByRaw('doctors.sort_order IS NULL')
+            ->orderBy('doctors.sort_order')
+            ->orderBy('doctors.name');
     }
 
     public function getExpertisesCountAttribute(): int

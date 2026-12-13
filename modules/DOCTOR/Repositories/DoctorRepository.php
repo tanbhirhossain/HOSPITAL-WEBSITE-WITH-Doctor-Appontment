@@ -23,6 +23,7 @@ class DoctorRepository extends BaseRepository implements DoctorRepositoryInterfa
         'specialty',
         'experience_years',
         'rating',
+        'sort_order',
         'is_active',
         'is_featured',
         'created_at',
@@ -49,6 +50,9 @@ class DoctorRepository extends BaseRepository implements DoctorRepositoryInterfa
             ->select('departments.id', 'departments.title')
             ->join('departments', 'departments.id', '=', 'doctors.department_id')
             ->distinct()
+            // Department order, not alphabetical: the admin list should group
+            // doctors the same way the public pages do.
+            ->orderBy('departments.sort_order')
             ->orderBy('departments.title')
             ->pluck('title', 'id')
             ->all();

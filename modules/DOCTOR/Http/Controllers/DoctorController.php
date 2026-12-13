@@ -57,6 +57,7 @@ class DoctorController extends Controller
                 'department_id' => $doctor->department_id,
                 'department_name' => $doctor->department?->title,
                 'is_featured' => (bool) $doctor->is_featured,
+                'sort_order' => $doctor->sort_order,
                 'is_active' => (bool) $doctor->is_active,
                 'expertises_count' => $doctor->expertises_count ?? 0,
                 'schedules_count' => $doctor->schedules_count ?? 0,
@@ -191,6 +192,7 @@ class DoctorController extends Controller
                     (array) ($doctor->social_links ?? []),
                 ),
                 'is_featured' => (bool) $doctor->is_featured,
+                'sort_order' => $doctor->sort_order,
                 'is_active' => (bool) $doctor->is_active,
                 'expertises' => $doctor->expertises
                     ->map(fn ($expertise): array => [

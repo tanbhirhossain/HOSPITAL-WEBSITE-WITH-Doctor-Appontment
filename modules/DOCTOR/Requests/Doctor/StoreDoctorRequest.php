@@ -51,6 +51,7 @@ class StoreDoctorRequest extends FormRequest
             'reviews_count' => ['nullable', 'integer', 'min:0'],
             'social_links' => ['nullable', 'array'],
             'social_links.*' => ['nullable', 'url', 'max:500'],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_featured' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
             'expertises' => ['nullable', 'array', 'max:20'],

@@ -182,8 +182,7 @@ class FrontCentreController extends Controller
             ->with('department')
             ->active()
             ->when($departmentId, fn ($query) => $query->where('department_id', $departmentId))
-            ->orderByDesc('is_featured')
-            ->orderBy('name')
+            ->orderedByDepartment()
             ->limit($limit)
             ->get();
 

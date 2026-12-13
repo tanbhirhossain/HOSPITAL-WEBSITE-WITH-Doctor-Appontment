@@ -24,7 +24,7 @@ class BookingLookupRepository implements BookingLookupInterface
 
         return Doctor::query()
             ->active()
-            ->orderBy('name')
+            ->orderedByDepartment()
             ->get(['id', 'name', 'specialty', 'department_id'])
             ->map(fn (Doctor $doctor): array => [
                 'id' => $doctor->id,

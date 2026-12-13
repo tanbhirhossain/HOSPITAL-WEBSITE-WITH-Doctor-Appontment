@@ -40,7 +40,12 @@ class DoctorPresenter
             ] : null,
             'rating' => $doctor->rating !== null ? (float) $doctor->rating : null,
             'reviews' => (int) ($doctor->reviews_count ?? 0),
-            'experience' => (int) ($doctor->experience_years ?? 0),
+            // Null, not 0: an unknown experience figure is not "0 years". The
+            // cards hide the label when this is null instead of printing
+            // "0 yrs exp" under a professor of 30 years.
+            'experience' => $doctor->experience_years !== null
+                ? (int) $doctor->experience_years
+                : null,
             'experience_label' => $doctor->experience,
             'hospital' => $doctor->hospital_name,
             'location' => $doctor->location,

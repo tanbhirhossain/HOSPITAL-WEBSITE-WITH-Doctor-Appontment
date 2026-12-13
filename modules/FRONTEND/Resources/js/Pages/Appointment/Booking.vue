@@ -582,7 +582,7 @@ function startOver() {
                     <span v-if="doc.rating" class="flex items-center gap-1 text-sm">
                       <UiIcon name="heart" class="size-4 text-red-600" />
                       <strong class="font-semibold text-neutral-950">{{ doc.rating }}</strong>
-                      <span class="text-neutral-500">{{ doc.experience }} yrs exp</span>
+                      <span v-if="doc.experience" class="text-neutral-500">{{ doc.experience }} yrs exp</span>
                     </span>
                   </div>
 
