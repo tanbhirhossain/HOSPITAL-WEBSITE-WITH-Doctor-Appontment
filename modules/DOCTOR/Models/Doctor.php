@@ -178,18 +178,72 @@ class Doctor extends Model implements HasMedia
 
             return filled($this->profile_photo)
                 ? (string) $this->profile_photo
-                : 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=0d9488&color=fff&size=256';
+                : $this->monogramDataUri();
         });
     }
 
+    /**
+     * Stand-in portrait for a consultant with no photograph on file.
+     *
+     * Built here rather than fetched from a placeholder service. The previous
+     * fallback pointed at ui-avatars.com, so a filtered network or a blocked
+     * host rendered a broken image instead of a face, and the roster quietly
+     * depended on a third party to display. A data URI cannot fail that way.
+     *
+     * Two initials on the brand teal, sized like a portrait so the card grid
+     * keeps its rhythm.
+     */
+    protected function monogramDataUri(): string
+    {
+        $initials = $this->initials ?: 'DR';
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'
+            .'<rect width="256" height="256" fill="#0d9488"/>'
+            .'<text x="50%" y="50%" dy="0.36em" text-anchor="middle"'
+            .' font-family="Georgia, DejaVu Serif, serif" font-size="96"'
+            .' font-weight="600" fill="#ffffff">'.htmlspecialchars($initials, ENT_XML1).'</text>'
+            .'</svg>';
+
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
+    }
+
+    /**
+     * Two letters to stand in for a portrait.
+     *
+     * Titles come first in almost every name here, so a naive first-two-words
+     * rule gave "Professor Dr. Kawsar Bhuiyan" a portrait reading "PD". The
+     * honorifics are dropped before the initials are taken, and a single-word
+     * name falls back to its first two letters rather than one.
+     */
     public function getInitialsAttribute(): string
     {
-        return (string) str($this->name)
+        $honorifics = [
+            'professor', 'prof', 'dr', 'doctor', 'brigadier', 'general', 'major',
+            'lt', 'col', 'colonel', 'asso', 'associate', 'asst', 'assistant',
+            'mr', 'mrs', 'ms', 'sir',
+            // Md./Mohammad is a prefix here, not a surname - leaving it in gave
+            // "Dr. Md. Emran Ali" the monogram "MA" instead of "EA".
+            'md', 'mohammad', 'muhammad', 'mst', 'sk', 'muhammad'
+        ];
+
+        $words = str($this->name)
+            ->replace('.', ' ')
             ->explode(' ')
-            ->filter()
-            ->map(fn (string $part): string => mb_strtoupper(mb_substr($part, 0, 1)))
-            ->take(2)
-            ->implode('');
+            ->map(fn (string $part): string => trim($part))
+            ->reject(fn (string $part): bool => $part === '')
+            ->reject(fn (string $part): bool => in_array(mb_strtolower($part), $honorifics, true))
+            ->values();
+
+        if ($words->isEmpty()) {
+            return 'DR';
+        }
+
+        if ($words->count() === 1) {
+            return mb_strtoupper(mb_substr($words->first(), 0, 2));
+        }
+
+        // First and last meaningful word: "Kawsar Bhuiyan" -> KB.
+        return mb_strtoupper(mb_substr($words->first(), 0, 1).mb_substr($words->last(), 0, 1));
     }
 
     public function scopeActive(Builder $query): Builder
