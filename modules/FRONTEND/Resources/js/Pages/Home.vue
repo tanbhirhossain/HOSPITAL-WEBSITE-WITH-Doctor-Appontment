@@ -187,7 +187,7 @@ onBeforeUnmount(() => window.clearInterval(heroTimer))
       </section>
 
       <!-- Health packages -->
-      <section id="packages" class="relative bg-[#f5f5f5] py-20 lg:h-[717px] lg:py-[74px]" aria-labelledby="packages-title">
+      <!-- <section id="packages" class="relative bg-[#f5f5f5] py-20 lg:h-[717px] lg:py-[74px]" aria-labelledby="packages-title">
         <div class="mx-auto max-w-[1280px] px-5 lg:px-0">
           <div class="text-center">
             <h2 id="packages-title" class="section-title">Health packages</h2>
@@ -228,6 +228,59 @@ onBeforeUnmount(() => window.clearInterval(heroTimer))
 
       <!-- The Figma layout intentionally leaves a quiet visual pause between packages and news. -->
       <div class="hidden h-[111px] bg-white lg:block" aria-hidden="true"></div>
+
+            <!-- ========================= Health packages ======================== -->
+      <section id="packages" class="relative bg-[#f5f5f5] py-20 lg:h-[717px] lg:py-[74px]" aria-labelledby="packages-title" data-reveal>
+        <div class="mx-auto max-w-[1280px] px-5 lg:px-0">
+          <div class="text-center">
+            <SectionHeading :section="sections.packages" />
+
+            <div
+              v-if="packages.length"
+              class="mt-7 inline-flex overflow-hidden"
+              role="tablist"
+              aria-label="Health package schedule"
+            >
+              <button
+                v-for="period in periods"
+                :key="period"
+                class="package-tab capitalize"
+                type="button"
+                :data-active="packagePeriod === period"
+                role="tab"
+                :aria-selected="packagePeriod === period"
+                @click="packagePeriod = period"
+              >
+                {{ period }}
+              </button>
+            </div>
+          </div>
+
+          <div v-if="packages.length" class="relative mt-7 lg:mt-[28px]">
+            <div class="absolute right-0 top-[-38px] hidden gap-3 lg:flex">
+              <button class="slider-control" type="button" data-scroll-target="package-carousel" data-scroll-direction="left" aria-label="Previous health packages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+              </button>
+              <button class="slider-control" type="button" data-scroll-target="package-carousel" data-scroll-direction="right" aria-label="Next health packages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </button>
+            </div>
+
+            <div id="package-carousel" class="hide-scrollbar carousel-track flex snap-x gap-5 overflow-x-auto pb-3 sm:gap-8 lg:gap-10 lg:pb-0">
+              <PackageCard
+                v-for="item in packages"
+                :key="item.id"
+                :package="item"
+                :period="packagePeriod"
+              />
+            </div>
+          </div>
+
+          <EmptyState v-else class="mt-7" title="No health packages published yet" />
+        </div>
+      </section>
+
+
 
       <!-- News -->
       <section id="news" class="bg-white py-20 lg:h-[733px] lg:py-0" aria-labelledby="news-title">

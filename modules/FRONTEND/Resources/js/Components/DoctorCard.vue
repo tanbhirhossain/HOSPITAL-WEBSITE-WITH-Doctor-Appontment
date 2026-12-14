@@ -15,8 +15,14 @@ const initials = computed(() =>
     .join(''),
 )
 
+/**
+ * Step 3 of the booking journey for this doctor.
+ *
+ * Was /appointments/create, the authenticated admin form, so the button did
+ * nothing a visitor could see.
+ */
 function book() {
-  router.get('/appointments/create', { doctor_id: props.doctor.id }, { preserveState: true, preserveScroll: true })
+  router.visit(`/appointments/book?doctor=${props.doctor.id}`)
 }
 </script>
 

@@ -114,8 +114,20 @@ function toggleSaved(id) {
   toastTimer = window.setTimeout(() => { toast.value = '' }, 2800)
 }
 
+/**
+ * Straight to Step 3 - Date & Time of the booking journey, for this doctor.
+ *
+ * This used to navigate to /appointments/create, which is the admin create
+ * form behind auth. A visitor clicking Book was sent to a route they cannot
+ * reach, so the button appeared to do nothing at all.
+ *
+ * The doctor travels in the query string rather than in browser storage so
+ * the link keeps working when shared, opened in a new tab, or bookmarked.
+ * Booking.vue reads ?doctor and jumps over department and doctor selection,
+ * because the visitor has already made both choices here.
+ */
 function bookDoctor(doctor) {
-  router.get('/appointments/create', { doctor_id: doctor.id }, { preserveState: true, preserveScroll: true })
+  router.visit(`/appointments/book?doctor=${doctor.id}`)
 }
 </script>
 

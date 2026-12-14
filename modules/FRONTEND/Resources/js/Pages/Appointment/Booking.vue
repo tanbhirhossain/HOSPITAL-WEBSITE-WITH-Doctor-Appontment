@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import UiIcon from '../../Components/UiIcon.vue'
 import FrontendLayout from '../../Layouts/FrontendLayout.vue'
@@ -181,6 +181,60 @@ function resetDepartment() {
   doctors.value = []
   slots.value = []
 }
+
+/* --------------------------- Arriving deep-linked ----------------------- */
+/**
+ * Jump straight to Step 3 when the visitor already picked a doctor.
+ *
+ * Every "Book" button on Find Doctor, the department pages and the centre
+ * pages links to /appointments/book?doctor=<id>. Steps 1 and 2 asked the
+ * visitor to choose a department and a consultant they had just chosen, so
+ * the link carries the answer instead.
+ *
+ * The department is derived from the doctor rather than passed alongside it,
+ * so the two can never disagree. It is filled in only after the doctor list
+ * for that department has loaded, which is what lets Step 2 and the header
+ * summary show the right department if the visitor steps back.
+ *
+ * The query string is read here rather than through Inertia props on
+ * purpose: the URL stays honest and shareable, and no server round trip is
+ * needed to honour it.
+ */
+async function applyDeepLink() {
+  const params = new URLSearchParams(window.location.search)
+  const doctorId = Number(params.get('doctor'))
+
+  if (!Number.isInteger(doctorId) || doctorId <= 0) return
+
+  // The step 2 list is fetched per department, and the link does not say
+  // which one, so ask with no filter and find the doctor among the results.
+  doctorsLoading.value = true
+
+  try {
+    const res = await fetch('/appointments/doctors?gender=any', {
+      headers: { Accept: 'application/json' },
+    })
+    const json = await res.json()
+    doctors.value = json.doctors ?? []
+  } catch {
+    doctors.value = []
+  } finally {
+    doctorsLoading.value = false
+  }
+
+  const picked = doctors.value.find((d) => d.id === doctorId)
+
+  if (!picked) return
+
+  form.department_id = picked.department?.id ?? null
+  form.doctor_id = picked.id
+  form.date = ''
+  form.time = ''
+  slots.value = []
+  step.value = 3
+}
+
+onMounted(applyDeepLink)
 
 /* ------------------------------ Calendar ------------------------------- */
 const monthLabel = computed(() =>

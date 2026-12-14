@@ -525,8 +525,9 @@ function centreIcon(centre, index) {
                 >
                   View Profile
                 </Link>
-                <Link
-                  :href="doctor.url"
+                <!-- Step 3 for this consultant; was a link to their profile. -->
+        <Link
+                  :href="`/appointments/book?doctor=${doctor.id}`"
                   class="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-red-600 text-sm font-medium text-white hover:bg-red-700"
                 >
                   Book

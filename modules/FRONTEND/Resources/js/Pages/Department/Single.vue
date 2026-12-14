@@ -536,8 +536,10 @@ function doctorAvailability(doctor) {
                     >
                       View Profile
                     </Link>
-                    <Link
-                      :href="doctor.url"
+                    <!-- Book goes straight to Step 3 for this consultant; it used to open
+                         the profile, which made it a duplicate of View Profile. -->
+                        <Link
+                      :href="`/appointments/book?doctor=${doctor.id}`"
                       class="inline-flex h-9 w-32 items-center justify-center rounded-full bg-red-600 text-sm font-medium leading-5 text-neutral-950 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] hover:bg-red-700 hover:text-white"
                     >
                       Book

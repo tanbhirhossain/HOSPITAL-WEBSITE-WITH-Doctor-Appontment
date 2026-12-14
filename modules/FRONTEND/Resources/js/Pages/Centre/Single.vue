@@ -44,7 +44,7 @@ const ctaChrome = computed(() => chrome('cta', {
   badge: 'Your next step',
   title: 'Specialized Care, Designed Around You.',
   subtitle: 'Connect with the right specialist and take the next step in your care.',
-  primary_button: { text: 'Book Appointment', url: '/appointments/book' },
+  primary_button: { text: 'Book', url: '/appointments/book' },
   secondary_button: { text: 'Meet Specialists', url: '#specialists' },
 }))
 
@@ -429,8 +429,9 @@ function scrollTo(id) {
                   >
                     View Profile
                   </Link>
-                  <Link
-                    :href="doctor.url"
+                  <!-- Step 3 for this consultant; was a link to their profile. -->
+            <Link
+                    :href="`/appointments/book?doctor=${doctor.id}`"
                     class="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-red-600 text-sm font-medium text-white hover:bg-red-700"
                   >
                     Book Appointment
@@ -582,7 +583,7 @@ function scrollTo(id) {
                   :href="ctaChrome.primary_button?.url || '/appointments/book'"
                   class="inline-flex h-9 items-center gap-3 rounded-full bg-red-600 px-4 text-sm font-medium text-white hover:bg-red-700"
                 >
-                  {{ ctaChrome.primary_button?.text || 'Book Appointment' }}
+                  {{ ctaChrome.primary_button?.text || 'Book' }}
                   <UiIcon name="arrow-up-right" class="size-4" />
                 </Link>
                 <a
